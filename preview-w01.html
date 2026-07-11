@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>w01</title><style>html,body{margin:0}.hero {
+  width: 100%;
+  color: #191f28;
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+.hero *,
+.hero *::before,
+.hero *::after {
+  box-sizing: border-box;
+}
+.hero a {
+  color: inherit;
+  text-decoration: none;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+  padding: 48px 4% 28px;
+  background:
+    radial-gradient(900px 420px at 85% 10%, rgba(49, 130, 246, 0.18), transparent 60%),
+    linear-gradient(180deg, #f4f8ff, #ffffff 72%);
+}
+.eyebrow {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--brand, #3182f6);
+  font-size: 13px;
+  font-weight: 700;
+}
+.eyebrow-center {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+}
+.title {
+  margin: 12px 0 10px;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.title em {
+  font-style: normal;
+  color: var(--brand, #3182f6);
+}
+.title-sm {
+  font-size: clamp(22px, 3vw, 30px);
+  text-align: center;
+}
+.desc {
+  margin: 0;
+  color: #6b7684;
+  font-size: 15px;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--brand, #3182f6);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(49, 130, 246, 0.28);
+}
+.btn-ghost {
+  background: #ffffff;
+  color: var(--brand, #3182f6);
+  border-color: #e5e8eb;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.stats b {
+  display: block;
+  font-size: 20px;
+}
+.stats span {
+  font-size: 12px;
+  color: #6b7684;
+}
+.hero-visual {
+  position: relative;
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+}
+.glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(49, 130, 246, 0.35), transparent 70%);
+  filter: blur(8px);
+  animation: hero-pulse 4s ease-in-out infinite;
+}
+.device {
+  position: relative;
+  width: min(100%, 240px);
+  aspect-ratio: 0.72;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #24292f, #111827);
+  box-shadow: 0 8px 28px rgba(25, 31, 40, 0.12), 0 28px 50px rgba(25, 31, 40, 0.22);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: hero-float 5s ease-in-out infinite;
+}
+.screen {
+  background: linear-gradient(160deg, #3b82f6, #1d4ed8);
+  border-radius: 16px;
+  padding: 24px 16px;
+  color: #ffffff;
+}
+.screen span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.screen strong {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.screen small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.chip {
+  align-self: center;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.zero {
+  padding: 36px 4% 48px;
+  background: #ffffff;
+}
+.zero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+.zero-grid article {
+  padding: 22px;
+  border: 1px solid #e5e8eb;
+  border-radius: 16px;
+  background: #f7f8fa;
+}
+.num {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--brand, #3182f6);
+  color: #ffffff;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.zero-grid h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.zero-grid p {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7684;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes hero-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@media (max-width: 860px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 36px 4% 20px;
+  }
+  .hero-visual {
+    order: -1;
+    min-height: 220px;
+  }
+  .device {
+    width: 200px;
+  }
+  .btn {
+    width: 100%;
+  }
+  .zero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style></head><body><div class="hero" style="--brand:#3182f6;">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">소상공인결제</span>
+      <h1 class="title">단말기를 평생 0원으로</h1>
+      <p class="desc">월회비 관리비 위약금 없이 사용하세요</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/">기종상담하기</a>
+        <a class="btn btn-ghost" href="/">무료상담하기</a>
+      </div>
+      <ul class="stats">
+        <li><b>0원</b><span>월회비</span></li>
+        <li><b>0원</b><span>위약금</span></li>
+        <li><b>3~5일</b><span>가맹</span></li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="glow"></div>
+      <div class="device">
+        <div class="screen">
+          <span>TODAY</span>
+          <strong>1284000원</strong>
+          <small>실시간 매출</small>
+        </div>
+        <div class="chip">NFC IC 간편결제</div>
+      </div>
+    </div>
+  </div>
+  <div class="zero">
+    <p class="eyebrow eyebrow-center">사용료 제로</p>
+    <h2 class="title title-sm">월회비 위약금 없이 <em>합리적 선택</em></h2>
+    <div class="zero-grid">
+      <article>
+        <span class="num">0</span>
+        <h3>고정비 0원</h3>
+        <p>관리비 통신비 추가 없음</p>
+      </article>
+      <article>
+        <span class="num">0</span>
+        <h3>수수료 0원</h3>
+        <p>카드사 수수료 외 없음</p>
+      </article>
+      <article>
+        <span class="num">0</span>
+        <h3>위약금 0원</h3>
+        <p>폐업 해지 부담 없음</p>
+      </article>
+    </div>
+  </div>
+</div>
+</body></html>

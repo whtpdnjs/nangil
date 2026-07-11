@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>난길 통합 위젯</title>
+<style>html,body{margin:0}.n{width:100%;color:#191f28;line-height:1.5;box-sizing:border-box}
+.n *,.n *::before,.n *::after{box-sizing:border-box}
+.n a{color:inherit;text-decoration:none}
+.n h1,.n h2,.n h3{margin:0;letter-spacing:-.03em;font-weight:800}
+.n h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:12px 0 8px}
+.n h2{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:10px 0 16px;text-align:center}
+.n h2 em,.n h1 em{font-style:normal;color:var(--c,#3182f6)}
+.n h3{font-size:18px}
+.tag{display:inline-flex;padding:5px 10px;border-radius:999px;background:#e8f1fe;color:var(--c,#3182f6);font-size:12px;font-weight:700}
+.tag.c{display:flex;width:fit-content;margin:0 auto 4px;justify-content:center}
+.sub{margin:0;color:#6b7684;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.b1,.b2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:700;border:1px solid transparent;cursor:pointer;font:inherit}
+.b1{background:var(--c,#3182f6);color:#fff}
+.b2{background:#fff;color:var(--c,#3182f6);border-color:#e5e8eb}
+.b1.dark{background:#191f28}
+.b2.light{background:rgba(255,255,255,.95)}
+.h{background:radial-gradient(800px 360px at 85% 8%,rgba(49,130,246,.16),transparent 60%),linear-gradient(180deg,#f4f8ff,#fff 70%)}
+.h-row{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:44px 4% 24px}
+.st{display:flex;flex-wrap:wrap;gap:14px;list-style:none;margin:20px 0 0;padding:0}
+.st b{display:block;font-size:18px}
+.st span{font-size:12px;color:#6b7684}
+.viz{min-height:240px;display:grid;place-items:center}
+.ph{width:min(100%,220px);aspect-ratio:.72;border-radius:26px;background:linear-gradient(160deg,#24292f,#111827);padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(25,31,40,.22);animation:nf 5s ease-in-out infinite}
+.sc{background:linear-gradient(160deg,#3b82f6,#1d4ed8);border-radius:14px;padding:20px 14px;color:#fff}
+.sc span{font-size:11px;opacity:.85}
+.sc strong{display:block;margin:6px 0 2px;font-size:22px}
+.sc small{font-size:11px;opacity:.8}
+.ch{align-self:center;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:11px;font-weight:600}
+.z{padding:28px 4% 44px}
+.zg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.zg article{padding:18px;border:1px solid #e5e8eb;border-radius:14px;background:#f7f8fa}
+.zg i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--c,#3182f6);color:#fff;font-style:normal;font-weight:800;margin-bottom:10px}
+.zg p{margin:4px 0 0;font-size:12px;color:#6b7684}
+.p,.i,.t,.v{padding:40px 4%}
+.p{background:#f7f8fa}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pg article{position:relative;background:#fff;border:1px solid #e5e8eb;border-radius:14px;padding:16px}
+.pg article.on,.pg article:hover{border-color:#b7d2fe;box-shadow:0 8px 24px rgba(25,31,40,.08)}
+.rk{position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;color:var(--c,#3182f6)}
+.bd{display:inline-flex;padding:3px 8px;border-radius:999px;background:#191f28;color:#fff;font-size:10px;font-weight:700}
+.mk{height:90px;margin:12px 0;border-radius:12px;background:linear-gradient(145deg,#2b313a,#111827);width:70px}
+.mk.s{height:42px;width:64px}
+.tg{margin:0;font-size:11px;font-weight:700;color:var(--c,#3182f6)}
+.ds{margin:6px 0 10px;font-size:12px;color:#6b7684;min-height:34px}
+.pg b{display:block;margin-bottom:10px;font-size:14px}
+.pg .b1{width:100%}
+.tb{margin-top:18px;overflow-x:auto;background:#fff;border:1px solid #e5e8eb;border-radius:14px}
+.tb table{width:100%;min-width:420px;border-collapse:collapse;font-size:12px}
+.tb th,.tb td{padding:10px;border-bottom:1px solid #e5e8eb;text-align:center}
+.tb tr:first-child th{background:#191f28;color:#fff}
+.tb tr th:first-child{text-align:left;background:#f7f8fa;color:#6b7684}
+.i{background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.tabs button{border:1px solid #e5e8eb;background:#fff;color:#6b7684;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.tabs button.on,.tabs button:hover{background:var(--c,#3182f6);border-color:var(--c,#3182f6);color:#fff}
+.ip{padding:20px;border-radius:14px;border:1px solid #d7e6ff;background:#f7f8fa}
+.lb{margin:0 0 4px;font-size:12px;font-weight:700;color:var(--c,#3182f6)}
+.jd{margin:6px 0 10px;color:#6b7684;font-size:13px}
+.jl{margin:0 0 12px;padding-left:16px;font-size:13px}
+.tip{margin-top:12px;padding:12px;background:#fff;border:1px solid #e5e8eb;border-radius:10px}
+.tip b{font-size:12px}
+.tip p{margin:4px 0 0;font-size:12px;color:#6b7684}
+.t{background:#f7f8fa}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;background:#fff;border:1px solid #e5e8eb;border-radius:14px}
+.fl{display:grid;gap:8px}
+.fl label{display:grid;gap:4px;font-size:11px;font-weight:700;color:#6b7684}
+.fl input{height:40px;border:1px solid #e5e8eb;border-radius:10px;padding:0 10px;font:inherit;font-weight:600}
+.rs{padding:16px;border-radius:12px;background:#f7f8fa;border:1px solid #d7e6ff}
+.rs strong{display:block;margin:6px 0 10px;font-size:28px}
+.rs ul{list-style:none;margin:0 0 10px;padding:0}
+.rs li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e5e8eb;font-size:12px}
+.gd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.gd a{padding:14px;background:#fff;border:1px solid #e5e8eb;border-radius:12px;display:grid;gap:4px}
+.gd em{font-style:normal;width:fit-content;padding:2px 6px;border-radius:999px;background:#e8f1fe;color:var(--c,#3182f6);font-size:10px;font-weight:800}
+.gd b{font-size:13px}
+.v{background:#fff;padding-bottom:48px}
+.pr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pr li{display:flex;gap:10px;padding:14px;background:#f7f8fa;border:1px solid #e5e8eb;border-radius:12px}
+.pr i{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c,#3182f6);color:#fff;font-style:normal;font-weight:800}
+.pr b{display:block;font-size:14px}
+.pr span{font-size:12px;color:#6b7684}
+.fq{margin:28px 0 20px}
+.fq details{border:1px solid #e5e8eb;border-radius:12px;padding:0 14px;margin-bottom:6px}
+.fq summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:700;font-size:13px}
+.fq summary::-webkit-details-marker{display:none}
+.fq p{margin:0 0 12px;padding-top:10px;border-top:1px solid #e5e8eb;font-size:12px;color:#6b7684}
+.cta-box{padding:28px;border-radius:18px;background:linear-gradient(135deg,#1b64da,var(--c,#3182f6) 55%,#60a5fa);color:#fff}
+.cta-box h2{text-align:left;color:#fff;margin-bottom:12px}
+.cta-box h2 em{color:#fff}
+@keyframes nf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (max-width:860px){
+.h-row,.pg,.calc,.pr ol,.gd{grid-template-columns:1fr}
+.viz{order:-1;min-height:200px}
+.zg{grid-template-columns:1fr}
+.b1,.b2{width:100%}
+.cta-box .btns{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="n" style="--c:#3182f6;">
+  <section class="h">
+    <div class="h-row">
+      <div>
+        <span class="tag">소상공인 결제</span>
+        <h1>단말기를 평생 0원으로</h1>
+        <p class="sub">월회비 위약금 없이 합리적으로 사용하세요</p>
+        <div class="btns">
+          <a class="b1" href="https://pf.kakao.com/">기종상담</a>
+          <a class="b2" href="tel:1522-0000">무료상담</a>
+        </div>
+        <ul class="st">
+          <li><b>0원</b><span>월회비</span></li>
+          <li><b>0원</b><span>위약금</span></li>
+          <li><b>3~5일</b><span>가맹</span></li>
+        </ul>
+      </div>
+      <div class="viz">
+        <div class="ph">
+          <div class="sc"><span>TODAY</span><strong>128만원</strong><small>실시간 매출</small></div>
+          <div class="ch">NFC · IC</div>
+        </div>
+      </div>
+    </div>
+    <div class="z">
+      <p class="tag c">사용료 제로</p>
+      <h2>월회비 위약금 없이 <em>합리적 선택</em></h2>
+      <div class="zg">
+        <article><i>0</i><h3>고정비 0원</h3><p>관리비 통신비 없음</p></article>
+        <article><i>0</i><h3>수수료 0원</h3><p>카드사 외 추가없음</p></article>
+        <article><i>0</i><h3>위약금 0원</h3><p>폐업 해지 부담없음</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="p">
+    <p class="tag c">사장님 PICK</p>
+    <h2>인기 단말기 <em>3종</em></h2>
+    <div class="pg">
+      <article class="on"><span class="rk">1위</span><span class="bd">BEST</span><div class="mk"></div><p class="tg">무선 올인원</p><h3>터미널</h3><p class="ds">고속충전 2인치 영수증</p><b>월회비 0원</b><a class="b1" href="https://pf.kakao.com/">상담</a></article>
+      <article><span class="rk">2위</span><span class="bd">추천</span><div class="mk"></div><p class="tg">음식점</p><h3>터미널 맥스</h3><p class="ds">3인치 자동커팅</p><b>월회비 0원</b><a class="b1" href="https://pf.kakao.com/">상담</a></article>
+      <article><span class="rk">3위</span><span class="bd">특가</span><div class="mk s"></div><p class="tg">이동판매</p><h3>미니</h3><p class="ds">초경량 60g</p><b>39,000원</b><a class="b1" href="https://pf.kakao.com/">상담</a></article>
+    </div>
+    <div class="tb">
+      <table>
+        <tr><th>항목</th><th>터미널</th><th>맥스</th><th>미니</th></tr>
+        <tr><th>호환</th><td>모바일PC</td><td>모바일PC</td><td>모바일</td></tr>
+        <tr><th>인쇄</th><td>○</td><td>○</td><td>×</td></tr>
+        <tr><th>무게</th><td>467g</td><td>851g</td><td>60g</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="i">
+    <p class="tag c">업종 맞춤</p>
+    <h2>우리 매장엔 <em>어떤 단말기</em></h2>
+    <div class="tabs">
+      <button type="button" class="on" data-k="food">음식점</button>
+      <button type="button" data-k="cafe">카페</button>
+      <button type="button" data-k="retail">도소매</button>
+      <button type="button" data-k="mobile">이동</button>
+    </div>
+    <div class="ip">
+      <p class="lb">추천 조합</p>
+      <h3 class="jt">PC 포스 + 터미널 맥스</h3>
+      <p class="jd">빠른 결제와 주방 주문이 필요한 매장</p>
+      <ul class="jl"><li>전결제 영수증</li><li>배달앱 연동</li><li>리뷰 연동</li></ul>
+      <a class="b1" href="https://pf.kakao.com/">이 조합으로 상담</a>
+      <div class="tip"><b>TIP</b><p class="jp">주방프린터 웨이팅 추천</p></div>
+    </div>
+  </section>
+
+  <section class="t">
+    <p class="tag c">사장님 도구</p>
+    <h2>월회비 vs 구매형 <em>절감 계산</em></h2>
+    <div class="calc">
+      <div class="fl">
+        <label>월정액(원)<input type="number" class="jr" value="33000"></label>
+        <label>기기값(원)<input type="number" class="jdv" value="198000"></label>
+        <label>개월<input type="number" class="jm" value="24"></label>
+        <button type="button" class="b1 jrun">계산하기</button>
+      </div>
+      <div class="rs">
+        <p class="lb">예상 절감</p>
+        <strong class="jsv">0원</strong>
+        <ul>
+          <li><span>월회비 합</span><b class="jrt">-</b></li>
+          <li><span>구매형</span><b class="jbt">-</b></li>
+          <li><span>손익분기</span><b class="jbk">-</b></li>
+        </ul>
+        <a class="b2" href="https://pf.kakao.com/">견적 받기</a>
+      </div>
+    </div>
+    <div class="gd">
+      <a href="/guide/affiliate"><em>절차</em><b>가맹 서류 기간</b></a>
+      <a href="/guide/fee"><em>비용</em><b>영중소 수수료</b></a>
+      <a href="/guide/rent-trap"><em>함정</em><b>월회비 체크</b></a>
+      <a href="/guide/startup"><em>창업</em><b>오픈 7일</b></a>
+    </div>
+  </section>
+
+  <section class="v" id="consult">
+    <div class="pr">
+      <p class="tag c">이용 절차</p>
+      <h2>가맹도 <em>쉽게</em></h2>
+      <ol>
+        <li><i>1</i><div><b>구매</b><span>기종 확정</span></div></li>
+        <li><i>2</i><div><b>상담</b><span>가입 설치 AS</span></div></li>
+        <li><i>3</i><div><b>완료</b><span>신규 3~5일</span></div></li>
+      </ol>
+    </div>
+    <div class="fq">
+      <h2>자주 묻는 질문</h2>
+      <details open><summary>월회비 정말 무료인가요</summary><p>단말기 1회 구입 후 월회비 없이 이용. 카드사 수수료는 별도.</p></details>
+      <details><summary>다른 포스에서 바꿀 수 있나요</summary><p>가능합니다. 서류 안내 후 평일 1~2일 내 전환.</p></details>
+      <details><summary>가맹은 얼마나 걸리나요</summary><p>신규 3~5일, 기존 가맹 0~2일.</p></details>
+    </div>
+    <div class="cta-box">
+      <h2>지금 상담하세요</h2>
+      <div class="btns">
+        <a class="b1 dark" href="https://pf.kakao.com/">카카오 상담</a>
+        <a class="b2 light" href="tel:1522-0000">전화 1522-0000</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>(function(){
+  var root=document.querySelector(".n");
+  if(!root)return;
+  var data={
+    food:{t:"PC 포스 + 터미널 맥스",d:"빠른 결제와 주방 주문이 필요한 매장",l:["전결제 영수증","배달앱 연동","리뷰 연동"],p:"주방프린터 웨이팅 추천"},
+    cafe:{t:"터미널 + 미니 키오스크",d:"공간 아끼고 대기 줄이는 카페 조합",l:["무선 단말기","키오스크 절감","간편결제"],p:"피크타임 동시결제 추천"},
+    retail:{t:"터미널 + 스캐너",d:"바코드 재고가 잦은 도소매 추천",l:["스캐너 모드","PC 호환","매출조회"],p:"인쇄형 터미널 권장"},
+    mobile:{t:"미니",d:"이동 판매 사장님께 최적",l:["초경량 60g","폰 연동","휴대"],p:"보조배터리 함께 준비"}
+  };
+  var tabs=root.querySelectorAll(".tabs button");
+  var jt=root.querySelector(".jt");
+  var jd=root.querySelector(".jd");
+  var jl=root.querySelector(".jl");
+  var jp=root.querySelector(".jp");
+  tabs.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      tabs.forEach(function(b){b.classList.remove("on");});
+      btn.classList.add("on");
+      var k=btn.getAttribute("data-k");
+      var x=data[k];
+      if(!x)return;
+      jt.textContent=x.t;
+      jd.textContent=x.d;
+      jp.textContent=x.p;
+      jl.innerHTML=x.l.map(function(v){return "<li>"+v+"</li>";}).join("");
+    });
+  });
+  function won(n){return Math.round(n).toLocaleString("ko-KR")+"원";}
+  function run(){
+    var r=Number(root.querySelector(".jr").value)||0;
+    var d=Number(root.querySelector(".jdv").value)||0;
+    var m=Number(root.querySelector(".jm").value)||1;
+    var rt=r*m;
+    root.querySelector(".jsv").textContent=won(Math.max(rt-d,0));
+    root.querySelector(".jrt").textContent=won(rt);
+    root.querySelector(".jbt").textContent=won(d);
+    root.querySelector(".jbk").textContent=r>0?(Math.ceil(d/r)+"개월"):"-";
+  }
+  var runBtn=root.querySelector(".jrun");
+  if(runBtn){
+    runBtn.addEventListener("click",run);
+    root.querySelectorAll(".jr,.jdv,.jm").forEach(function(el){el.addEventListener("change",run);});
+    run();
+  }
+  var faqs=root.querySelectorAll(".fq details");
+  faqs.forEach(function(d){
+    d.addEventListener("toggle",function(){
+      if(!d.open)return;
+      faqs.forEach(function(o){if(o!==d)o.open=false;});
+    });
+  });
+})();
+</script>
+</body>
+</html>

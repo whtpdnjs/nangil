@@ -1,0 +1,43 @@
+{{!-- @name brandColor @type color-picker @default #3182f6 @label "브랜드 색" --}}
+{{!-- @name phone @type outlined-textfield @default "1522-0000" @label "전화" --}}
+{{!-- @name kakaoUrl @type outlined-textfield @default "https://pf.kakao.com/" @label "카카오 URL" --}}
+{{!-- @name ctaTitle @type text-editor @default "<p>매장에 맞는 단말기를<br>지금 바로 상담하세요</p>" @label "CTA 제목" --}}
+{{!-- @name showSticky @type switch @default true @label "모바일 하단 CTA" --}}
+
+<div class="cw-conv" id="consult" style="--cw-brand:{{brandColor}};">
+  <div class="cw-process">
+    <span class="cw-eyebrow">이용 절차</span>
+    <h2 class="cw-title">복잡한 카드 가맹도 <em>무료로 쉽게</em></h2>
+    <ol>
+      <li><i>1</i><div><b>단말기 구매</b><span>기종 확정 · 빠른 출고</span></div></li>
+      <li><i>2</i><div><b>카톡·전화 상담</b><span>가입·설치·A/S 원스톱</span></div></li>
+      <li><i>3</i><div><b>가맹 등록 완료</b><span>신규 3~5일 · 기존 0~2일</span></div></li>
+    </ol>
+  </div>
+
+  <div class="cw-faq">
+    <h2 class="cw-title cw-title--left">자주 묻는 질문</h2>
+    <details open><summary>정말 월회비가 무료인가요?</summary><p>단말기 최초 1회 구입 후 포스·결제 기능을 월회비 없이 이용할 수 있습니다. 카드사 수수료는 별도입니다.</p></details>
+    <details><summary>다른 포스에서 바꿀 수 있나요?</summary><p>가능합니다. 필요 서류 안내 후 평일 기준 1~2일 안 전환을 도와드립니다.</p></details>
+    <details><summary>가맹점 가입은 얼마나 걸리나요?</summary><p>신규 평일 3~5일, 기존 가맹 0~2일입니다. 서류 미비 시 더 걸릴 수 있어요.</p></details>
+    <details><summary>어떤 기기와 호환되나요?</summary><p>터미널·맥스: 포스/노트북/태블릿/폰. 미니: 태블릿·폰. Android 7+, iOS 11+, Windows 7+.</p></details>
+  </div>
+
+  <div class="cw-cta">
+    <div>
+      <span class="cw-eyebrow cw-eyebrow--light">상담·견적</span>
+      <h2 class="cw-title cw-title--light">{{{ctaTitle}}}</h2>
+    </div>
+    <div class="cw-cta__actions">
+      <a class="cw-btn cw-btn--dark" href="{{kakaoUrl}}" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="cw-btn cw-btn--light" href="tel:{{phone}}">전화 {{phone}}</a>
+    </div>
+  </div>
+
+  {{#if showSticky}}
+  <div class="cw-sticky">
+    <a href="tel:{{phone}}">전화</a>
+    <a class="is-main" href="{{kakaoUrl}}" target="_blank" rel="noopener">상담하기</a>
+  </div>
+  {{/if}}
+</div>

@@ -1,0 +1,157 @@
+/* 03-products — CSS */
+.ng-products {
+  background: var(--ng-bg);
+}
+
+.ng-products__head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.ng-products__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.ng-product {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--ng-line);
+  border-radius: var(--ng-radius);
+  padding: 22px 20px 20px;
+  box-shadow: 0 2px 8px rgba(25, 31, 40, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ng-product.is-top,
+.ng-product:hover {
+  border-color: #b7d2fe;
+  box-shadow: var(--ng-shadow);
+  transform: translateY(-4px);
+}
+
+.ng-product__rank {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ng-blue);
+}
+
+.ng-product__thumb {
+  height: 140px;
+  margin: 18px 0 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #f0f5ff, #fff);
+  border-radius: 14px;
+}
+
+.ng-product__mock {
+  border-radius: 14px;
+  background: linear-gradient(145deg, #2b313a, #111827);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.ng-product__mock--t {
+  width: 88px;
+  height: 120px;
+}
+
+.ng-product__mock--m {
+  width: 110px;
+  height: 100px;
+}
+
+.ng-product__mock--mini {
+  width: 72px;
+  height: 48px;
+  border-radius: 10px;
+}
+
+.ng-product__tag {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ng-blue);
+}
+
+.ng-product h3 {
+  margin: 4px 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+
+.ng-product__desc {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ng-muted);
+  min-height: 42px;
+}
+
+.ng-product__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.ng-product__tags li {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--ng-bg);
+  color: var(--ng-muted);
+}
+
+.ng-product__price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+  min-height: 28px;
+}
+
+.ng-product__price em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--ng-navy);
+}
+
+.ng-product__price span {
+  font-size: 13px;
+  color: var(--ng-muted);
+}
+
+.ng-product__price s {
+  color: #adb5bd;
+  font-size: 13px;
+}
+
+.ng-product__price strong {
+  font-size: 20px;
+  color: #f04452;
+}
+
+.ng-product__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ng-product__actions .ng-btn {
+  min-height: 42px;
+  font-size: 14px;
+  padding: 0 10px;
+}
+
+@media (max-width: 900px) {
+  .ng-products__grid {
+    grid-template-columns: 1fr;
+  }
+}

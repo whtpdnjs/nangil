@@ -1,0 +1,59 @@
+/* 09-faq — CSS */
+.ng-faq__inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.ng-faq__item {
+  background: #fff;
+  border: 1px solid var(--ng-line);
+  border-radius: 14px;
+  padding: 0 18px;
+  margin-bottom: 10px;
+}
+
+.ng-faq__item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 28px 16px 0;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.ng-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ng-faq__item summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 16px;
+  color: var(--ng-blue);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.ng-faq__item[open] summary::after {
+  content: "–";
+}
+
+.ng-faq__item p {
+  margin: 0 0 16px;
+  padding-top: 0;
+  border-top: 1px solid var(--ng-line);
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--ng-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  .ng-faq__inner {
+    grid-template-columns: 1fr;
+  }
+}

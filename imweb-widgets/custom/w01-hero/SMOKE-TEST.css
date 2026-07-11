@@ -1,0 +1,11 @@
+.box {
+  width: 100%;
+  padding: 40px 4%;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+.box h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
