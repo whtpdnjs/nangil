@@ -2,49 +2,44 @@
 
 참고: [커스텀 위젯 만들기](https://imweb.me/qna?mode=faq&q=72611)
 
-## 기존 코드가 안 맞았던 이유
-
-| 위반 | 이전 | 수정 |
-|------|------|------|
-| HTML/CSS/JS **각 1만 자** | 통합·page CSS가 1만 초과 | **위젯 5개**로 분할, 각 칸 1만 이하 |
-| **CDN / @import 폰트** | Pretendard CDN | 제거 → 아임웹 **공통 디자인 폰트** 사용 |
-| **위젯 간 ID 호출** | `#ng-consult` 등 | 금지 → 설정패널의 **URL/전화**만 사용 |
-| Handlebars 설정패널 | 하드코딩만 | `{{!-- @name ... --}}` + `{{변수}}` |
-| 외부 네트워크 | CDN 로드 | 없음 |
-| 격리 | 전역 `.ng-*` | 위젯별 `.cw-*` 루트 |
-
-## 위젯 5개 (사이드에 위에서 아래로 배치)
+## PG단말기 페이지 (운영 중)
 
 | 폴더 | 내용 | HTML | CSS | JS |
 |------|------|------|-----|-----|
-| `w01-hero` | 히어로 + 0원 3카드 | OK | OK | OK |
-| `w02-products` | PICK 카드(아이템) + 비교표 | OK | OK | OK |
-| `w03-industry` | 업종 추천 탭 | OK | OK | OK |
-| `w04-tools` | 계산기 + 가이드 | OK | OK | OK |
-| `w05-convert` | 절차 + FAQ + CTA | OK | OK | OK |
+| `pg-w01-hero` | 01 PG 히어로 + 핵심 3혜택 | OK | OK | — |
+| `pg-w02-problems` | 02 사장님 고민 / 해결 | OK | OK | — |
+| `pg-w06-methods` | 03 결제방식 7종 탭 캐러셀 | OK | OK | OK |
+| `pg-w04-target` | 04 비사업자·프리랜서 + 수수료 | OK | OK | — |
+| `pg-w07-paytypes` | 05 결제수단 통합·마퀴 | OK | OK | — |
+| `pg-w08-reviews` | 06 이용 후기 10개 슬라이드 | OK | OK | OK |
+| `pg-w05-cta` | 07 FAQ + 상담 CTA | OK | OK | OK |
 
-각 폴더의 `widget.html` / `widget.css` / `widget.js`를 커스텀 위젯 스튜디오 칸에 그대로 붙여넣습니다.
+권장 순서: `pg-w01` → `pg-w02` → `pg-w06` → `pg-w04` → `pg-w07` → `pg-w08` → `pg-w05`
 
-## 스튜디오 적용 순서
+로컬 미리보기: `preview-pg.html` (`python scripts/build-preview-pg.py`)
 
-1. 아임웹 → **커스텀 위젯 스튜디오** → 새 위젯  
-2. HTML / CSS / JS 탭에 해당 파일 내용 붙여넣기  
-3. 저장 → **사이트 연동**  
-4. 디자인 모드에서 위젯 5개를 홈에 순서대로 삽입  
-5. 설정 패널에서 전화·카카오·브랜드색·문구 수정  
+## 사장님 도구 (메인 외 추가 페이지)
 
-### w02 상품 목록
-아이템(`products`)에 카드 **3개**를 직접 추가하세요.  
-자식 필드: 순위, 뱃지, 태그, 상품명, 설명, 가격문구, 강조 카드
+| 폴더 | 내용 | HTML | CSS | JS |
+|------|------|------|-----|-----|
+| `ut-toolbox` | 사장님 도구 모음 (5종 탭 전환) | OK | OK | OK |
 
-## 폰트
-커스텀 위젯은 CDN 금지입니다.  
-**SEO > body 코드** 또는 공통 디자인에 Pretendard를 넣고, CSS는 `font-family: inherit`로 따릅니다. ([가이드](https://imweb.me/qna?mode=faq&q=72611))
+- 기본 표시: **일 매출 목표**
+- 상단 탭으로 수수료 절감·부가세·손익분기·마진·판매가 전환
+- 개별 `ut-*` 폴더는 참고용 소스 (아임웹에는 `ut-toolbox` 1개만 등록)
 
-## 미리보기
-로컬: `preview-custom.html` / `preview.html` (Handlebars를 샘플값으로 치환한 정적 미리보기)
+미리보기: `preview-tools.html` (`python scripts/build-preview-tools.py`)
+
+금액 입력 시 **천 단위 콤마**가 입력란에 자동 표시됩니다.
+
+## 단말기 홈 (참고용)
+
+`w01-hero` ~ `w05-convert` — PG 페이지와 별도. 현재 운영은 PG 위젯만 사용.
+
+각 폴더의 `widget.html` / `widget.css` / `widget.js`를 커스텀 위젯 스튜디오 칸에 붙여넣습니다.
 
 ## 하지 말 것
-- fetch / XHR / CDN / iframe / localStorage  
-- 다른 위젯 `id`를 JS로 제어  
-- 한 위젯에 HTML·CSS·JS 각각 10,000자 초과  
+- fetch / XHR / CDN / iframe / localStorage
+- 다른 위젯 `id`를 JS로 제어
+- HTML·CSS·JS 각 10,000자 초과
+- **`{{{ }}}` 비이스케이프 HTML** — XSS 차단됨

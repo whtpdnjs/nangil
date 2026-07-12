@@ -1,0 +1,38 @@
+{{!-- @name brandColor @type color-picker @default #3182f6 @label "브랜드색" --}}
+{{!-- @name consultUrl @type outlined-textfield @default / @label "상담 링크" --}}
+{{!-- @name defaultSales @type outlined-textfield @default 3000 @label "기본 월매출(만원)" --}}
+{{!-- @name defaultOldFee @type outlined-textfield @default 3.5 @label "기본 현재수수료(%)" --}}
+{{!-- @name defaultNewFee @type outlined-textfield @default 2.5 @label "기본 변경수수료(%)" --}}
+
+<div class="ut-fee" style="--ut-brand:{{brandColor}};">
+  <div class="ut-head">
+    <span class="ut-eyebrow">사장님 도구 01</span>
+    <h2 class="ut-title">카드 수수료 <em>절감 계산기</em></h2>
+    <p class="ut-desc">월 카드매출 기준, 수수료율이 바뀌면 얼마나 아끼는지 바로 확인하세요.</p>
+  </div>
+  <div class="ut-panel">
+    <div class="ut-fields">
+      <label>월 카드매출 (만원)
+        <input type="text" class="ut-sales" inputmode="numeric" value="{{defaultSales}}" autocomplete="off">
+      </label>
+      <label>현재 수수료 (%)
+        <input type="number" class="ut-old" value="{{defaultOldFee}}" min="0" max="10" step="0.1">
+      </label>
+      <label>변경 후 수수료 (%)
+        <input type="number" class="ut-new" value="{{defaultNewFee}}" min="0" max="10" step="0.1">
+      </label>
+      <button type="button" class="ut-btn ut-btn--primary ut-run">계산하기</button>
+    </div>
+    <div class="ut-result" aria-live="polite">
+      <p class="ut-result__label">예상 절감액 (월)</p>
+      <strong class="ut-save">0원</strong>
+      <ul class="ut-result__list">
+        <li><span>현재 수수료</span><b class="ut-old-cost">-</b></li>
+        <li><span>변경 후 수수료</span><b class="ut-new-cost">-</b></li>
+        <li><span>연간 절감 (참고)</span><b class="ut-year-save">-</b></li>
+      </ul>
+      <a class="ut-btn ut-btn--ghost" href="{{consultUrl}}">정확한 수수료 상담받기</a>
+    </div>
+  </div>
+  <p class="ut-note">* 참고용 계산입니다. 업종·카드사·할부에 따라 실제 수수료는 달라질 수 있어요.</p>
+</div>

@@ -1,0 +1,113 @@
+.pg-reviews {
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  --pg-section-y: clamp(48px, 6vw, 72px);
+  --pg-rev-card: min(380px, 84vw);
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  overflow: hidden;
+  padding: var(--pg-section-y) 0;
+  background: #f7f8fa;
+  color: #191f28;
+  line-height: 1.55;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.pg-reviews *,
+.pg-reviews *::before,
+.pg-reviews *::after {
+  box-sizing: border-box;
+}
+.pg-reviews__head {
+  text-align: center;
+  max-width: var(--pg-max);
+  margin: 0 auto 28px;
+  padding: 0 var(--pg-pad-x);
+}
+.pg-reviews .pg-eyebrow {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #3182f6);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pg-reviews .pg-title {
+  margin: 14px 0 10px;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+.pg-reviews__desc {
+  margin: 0;
+  font-size: 15px;
+  color: #6b7684;
+}
+.pg-reviews__marquee {
+  max-width: var(--pg-max);
+  margin: 0 auto;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.pg-reviews.is-dragging .pg-reviews__marquee {
+  cursor: grabbing;
+}
+.pg-reviews__track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+}
+.pg-reviews__card {
+  flex-shrink: 0;
+  width: var(--pg-rev-card);
+  min-height: 210px;
+  padding: 24px 22px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  box-shadow: 0 4px 16px rgba(25, 31, 40, 0.04);
+}
+.pg-reviews__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+.pg-reviews__meta strong {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.pg-reviews__tag {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #3182f6);
+  font-size: 12px;
+  font-weight: 700;
+}
+.pg-reviews__card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4e5968;
+  word-break: keep-all;
+}
+.pg-reviews__date {
+  display: block;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7684;
+  font-style: normal;
+}

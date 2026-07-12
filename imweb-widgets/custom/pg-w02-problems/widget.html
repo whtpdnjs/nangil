@@ -1,0 +1,66 @@
+{{!-- @name brandColor @type color-picker @default #3182f6 @label "브랜드색" --}}
+{{!-- @name sectionMain @type outlined-textfield @default PG 단말기, @label "제목" --}}
+{{!-- @name sectionAccent @type outlined-textfield @default 고민은 이제 그만! @label "강조" --}}
+{{!-- @name solutionTitle @type outlined-textfield @default 난길이 모두 해결해 드립니다! @label "해결 제목" --}}
+
+<div class="pg-prob" style="--pg-brand:{{brandColor}};">
+  <div class="pg-prob__head">
+    <span class="pg-eyebrow">사장님 고민</span>
+    <h2 class="pg-title">{{sectionMain}} <strong>{{sectionAccent}}</strong></h2>
+  </div>
+
+  <div class="pg-prob__body">
+  <div class="pg-prob__pain">
+    <ul>
+      <li>
+        <span class="pg-ico pg-ico--danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div>
+          <b>정산 지연?</b>
+          <p>아직도 3~7일 이후 카드매출 정산을 받으시나요?</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico pg-ico--danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg></span>
+        <div>
+          <b>고 수수료?</b>
+          <p>익일 정산이 된다 해도 높은 수수료로 이용하신다구요?</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico pg-ico--danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.6L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.6a2 2 0 00-3.4 0z"/></svg></span>
+        <div>
+          <b>세금 문제?</b>
+          <p>불법 PG 이용으로 세금 문제가 터진다구요?</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="pg-prob__solve">
+    <h3>{{solutionTitle}}</h3>
+    <ul>
+      <li>
+        <span class="pg-ico pg-ico--ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div>
+          <b>정산 · 세금 · 수수료 모든 부분 해결</b>
+          <p>합법적이고 안전한 PG 단말기로 깔끔하게 처리합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico pg-ico--ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div>
+          <b>계약 서류 없이 간단하게 진행</b>
+          <p>복잡한 가맹 절차 없이 빠르게 시작할 수 있어요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico pg-ico--ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div>
+          <b>깔끔하고 확실한 일처리</b>
+          <p>정산·세무·수수료까지 사장님 편에서 관리해 드립니다.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+  </div>
+</div>

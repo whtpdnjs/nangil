@@ -1,0 +1,105 @@
+{{!-- @name brandColor @type color-picker @default #3182f6 @label "브랜드색" --}}
+
+<div class="ut-hub" style="--ut-brand:{{brandColor}};">
+  <header class="ut-hub__head">
+    <span class="ut-hub__eyebrow">사장님 도구</span>
+    <h2 class="ut-hub__title">사장님 <em>도구 모음</em></h2>
+    <p class="ut-hub__desc">필요한 계산기를 골라 바로 사용하세요.</p>
+  </header>
+
+  <nav class="ut-hub__tabs" role="tablist" aria-label="도구 선택">
+    <button type="button" class="is-on" data-ut-tab="daily" role="tab" aria-selected="true">일 매출 목표</button>
+    <button type="button" data-ut-tab="fee" role="tab" aria-selected="false">수수료 절감</button>
+    <button type="button" data-ut-tab="vat" role="tab" aria-selected="false">부가세 계산</button>
+    <button type="button" data-ut-tab="be" role="tab" aria-selected="false">손익분기</button>
+    <button type="button" data-ut-tab="margin" role="tab" aria-selected="false">마진·판매가</button>
+  </nav>
+
+  <div class="ut-hub__body">
+    <section class="ut-hub__panel is-on" data-ut-panel="daily" role="tabpanel">
+      <p class="ut-hub__lead">월 목표 매출을 넣으면 하루·주간 목표가 계산됩니다.</p>
+      <div class="ut-hub__form">
+        <div class="ut-hub__row">
+          <label>월 목표 매출 (만원)<input type="text" class="js-d-goal" inputmode="numeric" value="5,000" autocomplete="off"></label>
+          <label>월 영업일 (일)<input type="text" class="js-d-days" inputmode="numeric" value="26" autocomplete="off"></label>
+        </div>
+        <button type="button" class="ut-hub__run js-run-daily">계산하기</button>
+      </div>
+      <div class="ut-hub__cards">
+        <article><span>하루 목표</span><strong class="js-d-day">0원</strong></article>
+        <article><span>주 5일 기준</span><strong class="js-d-week">0원</strong></article>
+        <article><span>30일 기준</span><strong class="js-d-alt">0원</strong></article>
+      </div>
+    </section>
+
+    <section class="ut-hub__panel" data-ut-panel="fee" role="tabpanel" hidden>
+      <p class="ut-hub__lead">수수료율이 바뀌면 월·연 절감액을 확인할 수 있습니다.</p>
+      <div class="ut-hub__form">
+        <div class="ut-hub__row ut-hub__row--3">
+          <label>월 카드매출 (만원)<input type="text" class="js-f-sales" inputmode="numeric" value="3,000" autocomplete="off"></label>
+          <label>현재 수수료 (%)<input type="text" class="js-f-old" inputmode="decimal" value="3.5" autocomplete="off"></label>
+          <label>변경 수수료 (%)<input type="text" class="js-f-new" inputmode="decimal" value="2.5" autocomplete="off"></label>
+        </div>
+        <button type="button" class="ut-hub__run js-run-fee">계산하기</button>
+      </div>
+      <div class="ut-hub__hero"><span>월 절감액</span><strong class="js-f-save">0원</strong></div>
+      <ul class="ut-hub__list">
+        <li><span>현재 수수료</span><b class="js-f-oldc">0원</b></li>
+        <li><span>변경 후 수수료</span><b class="js-f-newc">0원</b></li>
+        <li><span>연간 절감</span><b class="js-f-year">0원</b></li>
+      </ul>
+    </section>
+
+    <section class="ut-hub__panel" data-ut-panel="vat" role="tabpanel" hidden>
+      <p class="ut-hub__lead">부가세 포함 매출에서 공급가액·부가세를 나눕니다.</p>
+      <div class="ut-hub__form">
+        <label class="ut-hub__full">월 카드매출, 부가세 포함 (만원)<input type="text" class="js-v-sales" inputmode="numeric" value="2,000" autocomplete="off"></label>
+        <button type="button" class="ut-hub__run js-run-vat">계산하기</button>
+      </div>
+      <div class="ut-hub__cards">
+        <article><span>공급가액</span><strong class="js-v-sup">0원</strong></article>
+        <article><span>부가세</span><strong class="js-v-vat">0원</strong></article>
+        <article><span>분기 참고</span><strong class="js-v-q">0원</strong></article>
+      </div>
+    </section>
+
+    <section class="ut-hub__panel" data-ut-panel="be" role="tabpanel" hidden>
+      <p class="ut-hub__lead">월 고정비와 건당 순이익으로 손익분기 건수를 계산합니다.</p>
+      <div class="ut-hub__form">
+        <div class="ut-hub__row ut-hub__row--3">
+          <label>월 고정비 (만원)<input type="text" class="js-b-fix" inputmode="numeric" value="250" autocomplete="off"></label>
+          <label>건당 순이익 (원)<input type="text" class="js-b-profit" inputmode="numeric" value="8,000" autocomplete="off"></label>
+          <label>월 영업일<input type="text" class="js-b-days" inputmode="numeric" value="26" autocomplete="off"></label>
+        </div>
+        <button type="button" class="ut-hub__run js-run-be">계산하기</button>
+      </div>
+      <div class="ut-hub__hero"><span>손익분기 (월)</span><strong class="js-b-count">0건</strong></div>
+      <ul class="ut-hub__list">
+        <li><span>하루 평균</span><b class="js-b-daily">0건</b></li>
+        <li><span>필요 매출</span><b class="js-b-sales">0원</b></li>
+      </ul>
+    </section>
+
+    <section class="ut-hub__panel" data-ut-panel="margin" role="tabpanel" hidden>
+      <p class="ut-hub__lead">원가·마진율·판매 수량으로 권장 판매가와 총 마진을 계산합니다.</p>
+      <div class="ut-hub__form">
+        <div class="ut-hub__row ut-hub__row--3">
+          <label>원가 (원)<input type="text" class="js-m-cost" inputmode="numeric" value="12,000" autocomplete="off"></label>
+          <label>목표 마진율 (%)<input type="text" class="js-m-rate" inputmode="decimal" value="40" autocomplete="off"></label>
+          <label>판매 수량 (개)<input type="text" class="js-m-qty" inputmode="numeric" value="10" autocomplete="off"></label>
+        </div>
+        <button type="button" class="ut-hub__run js-run-margin">계산하기</button>
+      </div>
+      <div class="ut-hub__hero"><span class="js-m-qty-label">10개 판매 시 총 마진</span><strong class="js-m-total">0원</strong></div>
+      <div class="ut-hub__cards">
+        <article><span>권장 판매가</span><strong class="js-m-price">0원</strong></article>
+        <article><span>건당 마진</span><strong class="js-m-profit">0원</strong></article>
+        <article><span>총 매출</span><strong class="js-m-sales">0원</strong></article>
+      </div>
+    </section>
+
+    <footer class="ut-hub__foot">
+      <p class="ut-hub__note">* 참고용 계산입니다. 정확한 금액은 상담으로 확인하세요.</p>
+    </footer>
+  </div>
+</div>

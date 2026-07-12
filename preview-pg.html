@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>난길 PG단말기 — 미리보기</title>
+<style>
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #191f28;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body.has-section-bar {
+  padding-top: 36px;
+  scroll-padding-top: 44px;
+}
+.pg-preview-section + .pg-preview-section {
+  border-top: 1px solid #eef0f3;
+}
+
+/* pg-w01-hero */
+#pg-w01-hero .pg-hero{
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  --pg-section-y: clamp(48px, 6vw, 72px);
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  overflow-x: hidden;
+  color: #191f28;
+  line-height: 1.55;
+  box-sizing: border-box;
+  font-family: inherit;
+  background:
+    radial-gradient(900px 420px at 85% 10%, rgba(49, 130, 246, 0.14), transparent 60%),
+    linear-gradient(180deg, #f4f8ff, #ffffff 72%);
+}
+#pg-w01-hero .pg-hero *,
+#pg-w01-hero .pg-hero *::before,
+#pg-w01-hero .pg-hero *::after{
+  box-sizing: border-box;
+}
+#pg-w01-hero .pg-hero a{
+  color: inherit;
+  text-decoration: none;
+}
+#pg-w01-hero .pg-hero__inner{
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  padding: var(--pg-section-y) max(var(--pg-pad-x), calc((100% - var(--pg-max)) / 2)) 32px;
+}
+#pg-w01-hero .pg-hero .pg-eyebrow{
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #3182f6);
+  font-size: 13px;
+  font-weight: 700;
+}
+#pg-w01-hero .pg-hero .pg-eyebrow--center{
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+}
+#pg-w01-hero .pg-hero .pg-title{
+  margin: 14px 0 12px;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+#pg-w01-hero .pg-hero .pg-title p{
+  margin: 0;
+}
+#pg-w01-hero .pg-hero .pg-title strong,
+#pg-w01-hero .pg-hero .pg-title em{
+  font-style: normal;
+  color: var(--pg-brand, #3182f6);
+}
+#pg-w01-hero .pg-hero .pg-title--sm{
+  font-size: clamp(22px, 3vw, 30px);
+  text-align: center;
+  margin-bottom: 24px;
+}
+#pg-w01-hero .pg-hero .pg-desc{
+  margin: 0;
+  max-width: 480px;
+  color: #6b7684;
+  font-size: 15px;
+  line-height: 1.65;
+}
+#pg-w01-hero .pg-hero__actions{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  margin-top: 24px;
+}
+#pg-w01-hero .pg-hero__actions .pg-btn{
+  width: 100%;
+  justify-content: center;
+}
+#pg-w01-hero .pg-hero .pg-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 2px solid transparent;
+}
+#pg-w01-hero .pg-hero .pg-btn--primary{
+  background: var(--pg-brand, #3182f6);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(49, 130, 246, 0.28);
+}
+#pg-w01-hero .pg-hero .pg-btn--primary:hover{
+  background: #1b64da;
+}
+#pg-w01-hero .pg-hero .pg-btn--outline{
+  background: #ffffff;
+  color: var(--pg-brand, #3182f6);
+  border-color: var(--pg-brand, #3182f6);
+}
+#pg-w01-hero .pg-hero .pg-stats{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  max-width: 340px;
+}
+#pg-w01-hero .pg-hero .pg-stats li{
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  text-align: center;
+}
+#pg-w01-hero .pg-hero .pg-stats b{
+  display: block;
+  font-size: 18px;
+  color: var(--pg-brand, #3182f6);
+  margin-bottom: 2px;
+}
+#pg-w01-hero .pg-hero .pg-stats span{
+  font-size: 11px;
+  color: #6b7684;
+}
+#pg-w01-hero .pg-hero__visual{
+  position: relative;
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+}
+#pg-w01-hero .pg-hero .pg-glow{
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(49, 130, 246, 0.35), transparent 70%);
+  filter: blur(8px);
+  animation: pg-pulse 4s ease-in-out infinite;
+}
+#pg-w01-hero .pg-hero .pg-device{
+  position: relative;
+  width: min(100%, 240px);
+  aspect-ratio: 0.72;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #24292f, #111827);
+  box-shadow: 0 8px 28px rgba(25, 31, 40, 0.12), 0 28px 50px rgba(25, 31, 40, 0.22);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: pg-float 5s ease-in-out infinite;
+}
+#pg-w01-hero .pg-hero .pg-screen{
+  background: linear-gradient(160deg, #3b82f6, #1d4ed8);
+  border-radius: 16px;
+  padding: 24px 16px;
+  color: #ffffff;
+}
+#pg-w01-hero .pg-hero .pg-screen span{
+  font-size: 12px;
+  opacity: 0.85;
+}
+#pg-w01-hero .pg-hero .pg-screen strong{
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+#pg-w01-hero .pg-hero .pg-screen small{
+  font-size: 12px;
+  opacity: 0.8;
+}
+#pg-w01-hero .pg-hero .pg-chip{
+  align-self: center;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+#pg-w01-hero .pg-hero .pg-highlights{
+  padding: 40px max(var(--pg-pad-x), calc((100% - var(--pg-max)) / 2)) var(--pg-section-y);
+  background: #ffffff;
+  max-width: none;
+  margin: 0;
+}
+#pg-w01-hero .pg-hero .pg-highlight-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+#pg-w01-hero .pg-hero .pg-highlight-grid article{
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  border: 1px solid #e5e8eb;
+  border-radius: 16px;
+  background: #f7f8fa;
+  height: 100%;
+}
+#pg-w01-hero .pg-hero .pg-ico{
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(49, 130, 246, 0.24);
+}
+#pg-w01-hero .pg-hero .pg-ico svg{
+  width: 26px;
+  height: 26px;
+}
+#pg-w01-hero .pg-hero .pg-ico--blue{
+  background: linear-gradient(145deg, var(--pg-brand, #3182f6), #1b64da);
+  color: #ffffff;
+}
+#pg-w01-hero .pg-hero .pg-highlight-grid h3{
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+#pg-w01-hero .pg-hero .pg-highlight-grid p{
+  margin: 0;
+  font-size: 13px;
+  color: #6b7684;
+  line-height: 1.55;
+}
+#pg-w01-hero .pg-hero .pg-summary{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1b64da, var(--pg-brand, #3182f6));
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+}
+@keyframes pg-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pg-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@media (max-width: 860px) {#pg-w01-hero .pg-hero__inner{
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 32px;
+  }
+#pg-w01-hero .pg-hero__visual{
+    min-height: 200px;
+  }
+#pg-w01-hero .pg-hero .pg-device{
+    width: 180px;
+  }
+#pg-w01-hero .pg-hero .pg-desc,
+#pg-w01-hero .pg-hero__actions,
+#pg-w01-hero .pg-hero .pg-stats{
+    max-width: none;
+  }
+#pg-w01-hero .pg-hero .pg-highlight-grid{
+    grid-template-columns: 1fr;
+  }
+#pg-w01-hero .pg-hero .pg-summary{
+    flex-direction: column;
+    gap: 8px;
+  }}
+/* pg-w02-problems */
+#pg-w02-problems .pg-prob{
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  --pg-section-y: clamp(48px, 6vw, 72px);
+  width: 100%;
+  padding: var(--pg-section-y) var(--pg-pad-x);
+  background: #f7f8fa;
+  color: #191f28;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+#pg-w02-problems .pg-prob *,
+#pg-w02-problems .pg-prob *::before,
+#pg-w02-problems .pg-prob *::after{
+  box-sizing: border-box;
+}
+#pg-w02-problems .pg-prob__head{
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 36px;
+}
+#pg-w02-problems .pg-prob .pg-eyebrow{
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #3182f6);
+  font-size: 13px;
+  font-weight: 700;
+}
+#pg-w02-problems .pg-prob .pg-title{
+  margin: 14px 0 0;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+#pg-w02-problems .pg-prob .pg-title p{
+  margin: 0;
+}
+#pg-w02-problems .pg-prob .pg-title strong{
+  color: var(--pg-brand, #3182f6);
+}
+#pg-w02-problems .pg-prob__body{
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+#pg-w02-problems .pg-prob__pain{
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff5f5, #ffffff);
+  border: 1px solid #fecaca;
+}
+#pg-w02-problems .pg-prob__pain > ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+#pg-w02-problems .pg-prob__pain li{
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+#pg-w02-problems .pg-prob .pg-ico{
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+#pg-w02-problems .pg-prob .pg-ico svg{
+  width: 24px;
+  height: 24px;
+}
+#pg-w02-problems .pg-prob .pg-ico--danger{
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+#pg-w02-problems .pg-prob .pg-ico--ok{
+  background: linear-gradient(145deg, var(--pg-brand, #3182f6), #1b64da);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(49, 130, 246, 0.24);
+}
+#pg-w02-problems .pg-prob__pain b{
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#pg-w02-problems .pg-prob__pain p{
+  margin: 0;
+  font-size: 14px;
+  color: #6b7684;
+  line-height: 1.55;
+}
+#pg-w02-problems .pg-prob__solve{
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eef5ff, #ffffff);
+  border: 1px solid #bfdbfe;
+}
+#pg-w02-problems .pg-prob__solve h3{
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--pg-brand, #3182f6);
+}
+#pg-w02-problems .pg-prob__solve > ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+#pg-w02-problems .pg-prob__solve li{
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+#pg-w02-problems .pg-prob__solve b{
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#pg-w02-problems .pg-prob__solve p{
+  margin: 0;
+  font-size: 13px;
+  color: #6b7684;
+  line-height: 1.55;
+}
+/* pg-w06-methods */
+#pg-w06-methods .pg-payways{
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  --pg-dark: #0f1419;
+  --pg-dark-2: #191f28;
+  width: 100%;
+  padding: clamp(48px, 6vw, 72px) var(--pg-pad-x);
+  background: var(--pg-dark);
+  color: #ffffff;
+  box-sizing: border-box;
+  font-family: inherit;
+  overflow: hidden;
+}
+#pg-w06-methods .pg-payways *,
+#pg-w06-methods .pg-payways *::before,
+#pg-w06-methods .pg-payways *::after{ box-sizing: border-box; }
+#pg-w06-methods .pg-payways a{ color: inherit; text-decoration: none; }
+#pg-w06-methods .pg-payways__head{
+  max-width: var(--pg-max);
+  margin: 0 auto 28px;
+  text-align: center;
+}
+#pg-w06-methods .pg-payways__title{
+  margin: 0 0 10px;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+#pg-w06-methods .pg-payways__title em{
+  font-style: normal;
+  color: var(--pg-brand, #3182f6);
+}
+#pg-w06-methods .pg-payways__sub{
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+}
+#pg-w06-methods .pg-payways__stage{
+  position: relative;
+  max-width: 320px;
+  margin: 0 auto 24px;
+  min-height: 340px;
+}
+#pg-w06-methods .pg-payways__slide{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+#pg-w06-methods .pg-payways__slide.is-active{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+#pg-w06-methods .pg-phone{
+  width: min(100%, 240px);
+  padding: 14px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #2b313a, #111827);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+#pg-w06-methods .pg-phone__screen{
+  border-radius: 18px;
+  padding: 20px 16px;
+  background: #ffffff;
+  color: #191f28;
+  text-align: center;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#pg-w06-methods .pg-phone__tag{
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #3182f6);
+  font-size: 11px;
+  font-weight: 700;
+}
+#pg-w06-methods .pg-phone__screen p{ margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+#pg-w06-methods .pg-phone__screen strong{ font-size: 22px; color: var(--pg-brand, #3182f6); }
+#pg-w06-methods .pg-phone__screen small{ font-size: 12px; color: #6b7684; }
+#pg-w06-methods .pg-phone__btn{
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--pg-brand, #3182f6);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+#pg-w06-methods .pg-phone__screen--card label{
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 11px;
+  color: #6b7684;
+  margin-top: 8px;
+}
+#pg-w06-methods .pg-phone__screen--card i{
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-top: 4px;
+  border-radius: 8px;
+  background: #f7f8fa;
+  border: 1px solid #e5e8eb;
+}
+#pg-w06-methods .pg-phone__view{
+  width: 120px;
+  height: 120px;
+  border: 2px dashed var(--pg-brand, #3182f6);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+#pg-w06-methods .pg-phone__view b{
+  width: 64px;
+  height: 40px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #1b64da, var(--pg-brand, #3182f6));
+}
+#pg-w06-methods .pg-phone__wave{
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--pg-brand, #3182f6);
+  animation: pg-nfc 1.6s ease-out infinite;
+}
+#pg-w06-methods .pg-phone__qr{
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, #191f28 2px, transparent 2px) 0 0/12px 12px,
+    linear-gradient(#191f28 2px, transparent 2px) 0 0/12px 12px;
+  background-color: #fff;
+  border: 4px solid #191f28;
+}
+@keyframes pg-nfc {
+  0% { transform: scale(0.85); opacity: 1; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+#pg-w06-methods .pg-payways__nav{
+  display: flex;
+  gap: 0;
+  max-width: var(--pg-max);
+  margin: 0 auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: #f4f6f8;
+  border-radius: 14px;
+}
+#pg-w06-methods .pg-payways__nav::-webkit-scrollbar{ display: none; }
+#pg-w06-methods .pg-payways__nav button{
+  flex: 0 0 72%;
+  min-width: 220px;
+  padding: 18px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: #9aa3ad;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+#pg-w06-methods .pg-payways__nav button b{
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: #c5cad0;
+}
+#pg-w06-methods .pg-payways__nav button strong{
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+#pg-w06-methods .pg-payways__nav button span{
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+}
+#pg-w06-methods .pg-payways__nav button.is-active{
+  background: #ffffff;
+  color: #191f28;
+}
+#pg-w06-methods .pg-payways__nav button.is-active b{ color: var(--pg-brand, #3182f6); }
+#pg-w06-methods .pg-payways__bar{
+  max-width: var(--pg-max);
+  margin: 0 auto;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+#pg-w06-methods .pg-payways__bar span{
+  display: block;
+  height: 100%;
+  width: 14.28%;
+  background: var(--pg-brand, #3182f6);
+  border-radius: 999px;
+  transition: width 0.45s ease;
+}
+#pg-w06-methods .pg-payways__cta{
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+#pg-w06-methods .pg-payways__btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  min-width: 240px;
+  padding: 0 28px;
+  border-radius: 12px;
+  background: var(--pg-brand, #3182f6);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(49, 130, 246, 0.35);
+}
+@media (min-width: 900px) {#pg-w06-methods .pg-payways__nav button{ flex: 1; min-width: 0; }
+#pg-w06-methods .pg-payways__stage{ min-height: 360px; }}
+/* pg-w04-target */
+#pg-w04-target .pg-target{
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  --pg-section-y: clamp(48px, 6vw, 72px);
+  width: 100%;
+  padding: var(--pg-section-y) var(--pg-pad-x);
+  background: #f7f8fa;
+  color: #191f28;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+#pg-w04-target .pg-target *,
+#pg-w04-target .pg-target *::before,
+#pg-w04-target .pg-target *::after{
+  box-sizing: border-box;
+}
+#pg-w04-target .pg-target a{
+  color: inherit;
+  text-decoration: none;
+}
+#pg-w04-target .pg-target__inner{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: var(--pg-max);
+  margin: 0 auto 32px;
+}
+#pg-w04-target .pg-target .pg-eyebrow{
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #3182f6);
+  font-size: 13px;
+  font-weight: 700;
+}
+#pg-w04-target .pg-target .pg-title{
+  margin: 14px 0 24px;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+#pg-w04-target .pg-target .pg-title p{
+  margin: 0;
+}
+#pg-w04-target .pg-target .pg-title strong{
+  color: var(--pg-brand, #3182f6);
+}
+#pg-w04-target .pg-target__list{
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+#pg-w04-target .pg-target__list li{
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  box-shadow: 0 2px 8px rgba(25, 31, 40, 0.04);
+}
+#pg-w04-target .pg-target .pg-ico{
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+#pg-w04-target .pg-target .pg-ico svg{
+  width: 22px;
+  height: 22px;
+  stroke: #ffffff;
+}
+#pg-w04-target .pg-target .pg-ico--blue,
+#pg-w04-target .pg-target .pg-ico--soft{
+  background: linear-gradient(145deg, #1b64da, var(--pg-brand, #3182f6));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(49, 130, 246, 0.24);
+}
+#pg-w04-target .pg-target__list b{
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+#pg-w04-target .pg-target__list span{
+  display: block;
+  font-size: 12px;
+  color: #6b7684;
+  line-height: 1.45;
+}
+#pg-w04-target .pg-target__copy .pg-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  width: 100%;
+  max-width: 280px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--pg-brand, #3182f6);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(49, 130, 246, 0.28);
+}
+#pg-w04-target .pg-target__visual{
+  display: grid;
+  place-items: center;
+}
+#pg-w04-target .pg-target .pg-terminal{
+  width: min(100%, 200px);
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #2b313a, #111827);
+  box-shadow: 0 20px 40px rgba(25, 31, 40, 0.15);
+}
+#pg-w04-target .pg-target .pg-terminal__brand{
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+}
+#pg-w04-target .pg-target .pg-terminal__screen{
+  padding: 28px 16px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+#pg-w04-target .pg-target .pg-terminal__keys{
+  height: 80px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.08) 12px,
+    transparent 12px,
+    transparent 24px
+  );
+}
+#pg-w04-target .pg-target .pg-compare-band{
+  max-width: var(--pg-max);
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+#pg-w04-target .pg-target .pg-compare-band__item{
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f7f8fa;
+}
+#pg-w04-target .pg-target .pg-compare-band .pg-ico--soft{
+  width: 48px;
+  height: 48px;
+  margin: 0;
+}
+#pg-w04-target .pg-target .pg-compare-band b{
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+#pg-w04-target .pg-target .pg-compare-band p{
+  margin: 0;
+  font-size: 13px;
+  color: #6b7684;
+  line-height: 1.5;
+}
+#pg-w04-target .pg-target .pg-compare-band__foot{
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #e5e8eb;
+  text-align: center;
+  font-size: 15px;
+  color: #6b7684;
+  line-height: 1.55;
+}
+#pg-w04-target .pg-target .pg-compare-band__foot strong{
+  color: var(--pg-brand, #3182f6);
+}
+@media (max-width: 860px) {#pg-w04-target .pg-target__inner{
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+#pg-w04-target .pg-target__copy .pg-btn{
+    max-width: none;
+  }
+#pg-w04-target .pg-target .pg-compare-band{
+    grid-template-columns: 1fr;
+  }}
+/* pg-w07-paytypes */
+#pg-w07-paytypes .pg-payall{
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  width: 100%;
+  padding: clamp(48px, 6vw, 72px) var(--pg-pad-x);
+  background: #0f1419;
+  color: #ffffff;
+  box-sizing: border-box;
+  font-family: inherit;
+  overflow: hidden;
+}
+#pg-w07-paytypes .pg-payall *,
+#pg-w07-paytypes .pg-payall *::before,
+#pg-w07-paytypes .pg-payall *::after{ box-sizing: border-box; }
+#pg-w07-paytypes .pg-payall a{ color: inherit; text-decoration: none; }
+#pg-w07-paytypes .pg-payall__head{
+  max-width: 640px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+#pg-w07-paytypes .pg-payall__title{
+  margin: 0 0 14px;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+#pg-w07-paytypes .pg-payall__title em{
+  font-style: normal;
+  color: var(--pg-brand, #3182f6);
+}
+#pg-w07-paytypes .pg-payall__sub{
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.65;
+}
+#pg-w07-paytypes .pg-payall__note-top{
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.5;
+}
+#pg-w07-paytypes .pg-payall__marquee{
+  max-width: var(--pg-max);
+  margin: 0 auto 32px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+#pg-w07-paytypes .pg-payall__track{
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: pg-marquee 22s linear infinite;
+}
+#pg-w07-paytypes .pg-payall__track span{
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@keyframes pg-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+#pg-w07-paytypes .pg-payall__grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: var(--pg-max);
+  margin: 0 auto;
+}
+#pg-w07-paytypes .pg-payall__grid article{
+  padding: 24px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+#pg-w07-paytypes .pg-payall__ico{
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #1b64da, var(--pg-brand, #3182f6));
+  box-shadow: 0 6px 18px rgba(49, 130, 246, 0.3);
+}
+#pg-w07-paytypes .pg-payall__ico svg{ width: 26px; height: 26px; }
+#pg-w07-paytypes .pg-payall__grid h3{
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+#pg-w07-paytypes .pg-payall__grid p{
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+}
+#pg-w07-paytypes .pg-payall__foot{
+  max-width: 480px;
+  margin: 36px auto 0;
+  text-align: center;
+}
+#pg-w07-paytypes .pg-payall__foot p{
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+}
+#pg-w07-paytypes .pg-payall__foot strong{ color: var(--pg-brand, #3182f6); }
+#pg-w07-paytypes .pg-payall__btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  min-width: 220px;
+  padding: 0 28px;
+  border-radius: 12px;
+  background: var(--pg-brand, #3182f6);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(49, 130, 246, 0.35);
+}
+@media (max-width: 900px) {#pg-w07-paytypes .pg-payall__grid{ grid-template-columns: repeat(2, 1fr); }}
+@media (max-width: 480px) {#pg-w07-paytypes .pg-payall__grid{ grid-template-columns: 1fr; }
+#pg-w07-paytypes .pg-payall__btn{ width: 100%; min-width: 0; }}
+/* pg-w08-reviews */
+#pg-w08-reviews .pg-reviews{
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  --pg-section-y: clamp(48px, 6vw, 72px);
+  --pg-rev-card: min(380px, 84vw);
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  overflow: hidden;
+  padding: var(--pg-section-y) 0;
+  background: #f7f8fa;
+  color: #191f28;
+  line-height: 1.55;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+#pg-w08-reviews .pg-reviews *,
+#pg-w08-reviews .pg-reviews *::before,
+#pg-w08-reviews .pg-reviews *::after{
+  box-sizing: border-box;
+}
+#pg-w08-reviews .pg-reviews__head{
+  text-align: center;
+  max-width: var(--pg-max);
+  margin: 0 auto 28px;
+  padding: 0 var(--pg-pad-x);
+}
+#pg-w08-reviews .pg-reviews .pg-eyebrow{
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #3182f6);
+  font-size: 13px;
+  font-weight: 700;
+}
+#pg-w08-reviews .pg-reviews .pg-title{
+  margin: 14px 0 10px;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+#pg-w08-reviews .pg-reviews__desc{
+  margin: 0;
+  font-size: 15px;
+  color: #6b7684;
+}
+#pg-w08-reviews .pg-reviews__marquee{
+  max-width: var(--pg-max);
+  margin: 0 auto;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+#pg-w08-reviews .pg-reviews.is-dragging .pg-reviews__marquee{
+  cursor: grabbing;
+}
+#pg-w08-reviews .pg-reviews__track{
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+}
+#pg-w08-reviews .pg-reviews__card{
+  flex-shrink: 0;
+  width: var(--pg-rev-card);
+  min-height: 210px;
+  padding: 24px 22px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  box-shadow: 0 4px 16px rgba(25, 31, 40, 0.04);
+}
+#pg-w08-reviews .pg-reviews__meta{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+#pg-w08-reviews .pg-reviews__meta strong{
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+#pg-w08-reviews .pg-reviews__tag{
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #3182f6);
+  font-size: 12px;
+  font-weight: 700;
+}
+#pg-w08-reviews .pg-reviews__card p{
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4e5968;
+  word-break: keep-all;
+}
+#pg-w08-reviews .pg-reviews__date{
+  display: block;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7684;
+  font-style: normal;
+}
+/* pg-w05-cta */
+#pg-w05-cta .pg-cta{
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  --pg-section-y: clamp(48px, 6vw, 72px);
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: #191f28;
+}
+#pg-w05-cta .pg-cta *,
+#pg-w05-cta .pg-cta *::before,
+#pg-w05-cta .pg-cta *::after{
+  box-sizing: border-box;
+}
+#pg-w05-cta .pg-cta a{
+  color: inherit;
+  text-decoration: none;
+}
+#pg-w05-cta .pg-cta .pg-faq{
+  padding: var(--pg-section-y) var(--pg-pad-x) 24px;
+  background: #ffffff;
+}
+#pg-w05-cta .pg-cta .pg-faq .pg-title{
+  margin: 0 auto 24px;
+  max-width: 720px;
+  font-size: clamp(22px, 3.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+  text-align: left;
+}
+#pg-w05-cta .pg-cta .pg-faq details{
+  max-width: 720px;
+  margin: 0 auto 8px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  padding: 0 16px;
+}
+#pg-w05-cta .pg-cta .pg-faq summary{
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 28px 16px 0;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.45;
+  position: relative;
+}
+#pg-w05-cta .pg-cta .pg-faq summary::-webkit-details-marker{
+  display: none;
+}
+#pg-w05-cta .pg-cta .pg-faq summary::after{
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 14px;
+  color: var(--pg-brand, #3182f6);
+  font-size: 18px;
+  font-weight: 400;
+}
+#pg-w05-cta .pg-cta .pg-faq details[open] summary::after{
+  content: "–";
+}
+#pg-w05-cta .pg-cta .pg-faq p{
+  margin: 0 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e8eb;
+  font-size: 13px;
+  color: #6b7684;
+  line-height: 1.65;
+}
+#pg-w05-cta .pg-cta__box{
+  max-width: var(--pg-max);
+  margin: 0 auto var(--pg-section-y);
+  padding: 32px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background:
+    radial-gradient(500px 180px at 90% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+    linear-gradient(135deg, #1b64da, var(--pg-brand, #3182f6) 55%, #60a5fa);
+  box-shadow: 0 18px 36px rgba(49, 130, 246, 0.24);
+}
+#pg-w05-cta .pg-cta .pg-eyebrow{
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#pg-w05-cta .pg-cta .pg-eyebrow--light{
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--pg-brand, #3182f6);
+}
+#pg-w05-cta .pg-cta__box .pg-title{
+  margin: 12px 0 8px;
+  font-size: clamp(22px, 3.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+  text-align: left;
+  color: #ffffff;
+}
+#pg-w05-cta .pg-cta__box .pg-title p{
+  margin: 0;
+}
+#pg-w05-cta .pg-cta__desc{
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.55;
+}
+#pg-w05-cta .pg-cta__actions{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 180px;
+}
+#pg-w05-cta .pg-cta__actions .pg-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+#pg-w05-cta .pg-cta__actions .pg-btn--dark{
+  background: #191f28;
+  color: #ffffff;
+}
+#pg-w05-cta .pg-cta__actions .pg-btn--light{
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--pg-brand, #3182f6);
+}
+#pg-w05-cta .pg-cta .pg-sticky{
+  display: none;
+}
+@media (max-width: 860px) {#pg-w05-cta .pg-cta__box{
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0 var(--pg-pad-x) 88px;
+    padding: 28px 24px;
+  }
+#pg-w05-cta .pg-cta__actions{
+    min-width: 0;
+    width: 100%;
+  }
+#pg-w05-cta .pg-cta__actions .pg-btn{
+    width: 100%;
+  }
+#pg-w05-cta .pg-cta .pg-sticky{
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9999;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 8px 32px rgba(25, 31, 40, 0.16);
+  }
+#pg-w05-cta .pg-cta .pg-sticky a{
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+#pg-w05-cta .pg-cta .pg-sticky a:not(.is-main){
+    background: #e8f1fe;
+    border: 1px solid var(--pg-brand, #3182f6);
+    color: var(--pg-brand, #3182f6);
+  }
+#pg-w05-cta .pg-cta .pg-sticky a.is-main{
+    background: var(--pg-brand, #3182f6);
+    border: 1px solid var(--pg-brand, #3182f6);
+    color: #ffffff;
+  }}
+
+.pg-preview-section { position: relative; overflow: hidden; }
+.pg-section-badge { display: none; }
+.pg-section-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px 16px; background: rgba(25,31,40,.9); color: #fff;
+  font-size: 12px; backdrop-filter: blur(8px);
+}
+.pg-section-bar__label { font-weight: 700; color: #93c5fd; }
+.pg-section-bar__hint { display: none; }
+.pg-section-nav {
+  position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: 9999;
+  display: flex; flex-direction: column; gap: 2px; padding: 6px;
+  border-radius: 10px; background: rgba(255,255,255,.95);
+  border: 1px solid #e5e8eb; box-shadow: 0 4px 20px rgba(25,31,40,.08);
+  max-height: calc(100vh - 80px); overflow-y: auto;
+}
+.pg-section-nav button {
+  display: block; padding: 5px 8px; border: none; border-radius: 6px;
+  background: transparent; color: #6b7684; font-family: inherit;
+  font-size: 10px; font-weight: 700; text-align: left; white-space: nowrap; cursor: pointer;
+}
+.pg-section-nav button:hover { background: #e8f1fe; color: #3182f6; }
+.pg-section-nav button.is-active { background: #3182f6; color: #fff; }
+@media (max-width: 900px) { .pg-section-nav { display: none; } }
+
+</style>
+</head>
+<body class="has-section-bar">
+<div class="pg-section-bar" id="pg-section-bar" aria-live="polite">
+  <span class="pg-section-bar__label" id="pg-section-current">01 Hero · PG 히어로</span>
+</div>
+<nav class="pg-section-nav" id="pg-section-nav" aria-label="섹션 이동"></nav>
+<section class="pg-preview-section" id="pg-w01-hero" data-section-label="01 Hero · PG 히어로">
+  <span class="pg-section-badge" aria-hidden="true">01 Hero</span>
+  <div class="pg-hero" style="--pg-brand:#3182f6;">
+  <div class="pg-hero__inner">
+    <div class="pg-hero__copy">
+      <span class="pg-eyebrow">PG단말기 전문</span>
+      <h1 class="pg-title">안전한 PG단말기로<br><strong>사장님께 보답합니다</strong></h1>
+      <p class="pg-desc">저희는 사장님만을 생각합니다. 정산·세금·수수료까지 깔끔하게 해결해 드립니다.</p>
+      <div class="pg-hero__actions">
+        <a class="pg-btn pg-btn--primary" href="#pg-consult">상담 신청하기</a>
+        <a class="pg-btn pg-btn--outline" href="#pg-w06-methods">서비스 알아보기</a>
+      </div>
+      <ul class="pg-stats">
+        <li><b>익일</b><span>초고속 정산</span></li>
+        <li><b>당일</b><span>택배 배송</span></li>
+        <li><b>간편</b><span>비사업자 OK</span></li>
+      </ul>
+    </div>
+    <div class="pg-hero__visual" aria-hidden="true">
+      <div class="pg-glow"></div>
+      <div class="pg-device">
+        <div class="pg-screen">
+          <span>SETTLEMENT</span>
+          <strong>익일 정산</strong>
+          <small>빠른 자금 회전</small>
+        </div>
+        <div class="pg-chip">IC · NFC · 간편결제</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-highlights">
+    <p class="pg-eyebrow pg-eyebrow--center">핵심 혜택</p>
+    <h2 class="pg-title pg-title--sm">정산 · 세금 · 수수료 <em>완벽 해결</em></h2>
+    <div class="pg-highlight-grid">
+      <article>
+        <span class="pg-ico pg-ico--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>초고속 익일 정산</h3>
+        <p>카드 결제 후 빠른 자금 회전. 3~7일 기다리지 마세요.</p>
+      </article>
+      <article>
+        <span class="pg-ico pg-ico--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.7L12 12.5l8.7-4.8M12 22.3V12.5"/></svg></span>
+        <h3>신청 후 익일 배송</h3>
+        <p>택배로 단말기를 받아 바로 결제를 시작하세요.</p>
+      </article>
+      <article>
+        <span class="pg-ico pg-ico--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8l2 2 4-4"/></svg></span>
+        <h3>비사업자도 즉시 이용</h3>
+        <p>가맹등록·사업자등록 없이 복잡한 서류 없이 진행.</p>
+      </article>
+    </div>
+    <ul class="pg-summary">
+      <li>비사업자·프리랜서 전부 결제 가능</li>
+      <li>원하시면 현금 정산 서비스도 제공</li>
+    </ul>
+  </div>
+</div>
+</section>
+<section class="pg-preview-section" id="pg-w02-problems" data-section-label="02 Problems · 고민/해결">
+  <span class="pg-section-badge" aria-hidden="true">02 Problems</span>
+  <div class="pg-prob" style="--pg-brand:#3182f6;">
+  <div class="pg-prob__head">
+    <span class="pg-eyebrow">사장님 고민</span>
+    <h2 class="pg-title">PG 단말기, <strong>고민은 이제 그만!</strong></h2>
+  </div>
+
+  <div class="pg-prob__body">
+  <div class="pg-prob__pain">
+    <ul>
+      <li>
+        <span class="pg-ico pg-ico--danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div>
+          <b>정산 지연?</b>
+          <p>아직도 3~7일 이후 카드매출 정산을 받으시나요?</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico pg-ico--danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg></span>
+        <div>
+          <b>고 수수료?</b>
+          <p>익일 정산이 된다 해도 높은 수수료로 이용하신다구요?</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico pg-ico--danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.6L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.6a2 2 0 00-3.4 0z"/></svg></span>
+        <div>
+          <b>세금 문제?</b>
+          <p>불법 PG 이용으로 세금 문제가 터진다구요?</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="pg-prob__solve">
+    <h3>난길이 모두 해결해 드립니다!</h3>
+    <ul>
+      <li>
+        <span class="pg-ico pg-ico--ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div>
+          <b>정산 · 세금 · 수수료 모든 부분 해결</b>
+          <p>합법적이고 안전한 PG 단말기로 깔끔하게 처리합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico pg-ico--ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div>
+          <b>계약 서류 없이 간단하게 진행</b>
+          <p>복잡한 가맹 절차 없이 빠르게 시작할 수 있어요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico pg-ico--ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div>
+          <b>깔끔하고 확실한 일처리</b>
+          <p>정산·세무·수수료까지 사장님 편에서 관리해 드립니다.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+  </div>
+</div>
+</section>
+<section class="pg-preview-section" id="pg-w06-methods" data-section-label="03 Methods · 결제방식">
+  <span class="pg-section-badge" aria-hidden="true">03 Methods</span>
+  <div class="pg-payways" style="--pg-brand:#3182f6;">
+  <div class="pg-payways__head">
+    <h2 class="pg-payways__title">언제, 어디서나<br><em>다양한 결제방식</em> 지원</h2>
+    <p class="pg-payways__sub">온라인 비대면 · 오프라인 대면 결제를 모두 지원합니다.</p>
+  </div>
+
+  <div class="pg-payways__stage" aria-live="polite">
+    <div class="pg-payways__slide is-active" data-pg-slide="0">
+      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--chat"><span class="pg-phone__tag">SMS·카톡</span><p>결제 링크가<br>전송되었습니다</p><small>24,500원 · 난길 PG</small><span class="pg-phone__btn">결제하기</span></div></div>
+    </div>
+    <div class="pg-payways__slide" data-pg-slide="1">
+      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--card"><span class="pg-phone__tag">수기 결제</span><label>카드번호</label><i></i><label>유효기간</label><i></i><span class="pg-phone__btn">결제하기</span></div></div>
+    </div>
+    <div class="pg-payways__slide" data-pg-slide="2">
+      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--cam"><span class="pg-phone__tag">카메라 결제</span><div class="pg-phone__view"><b></b></div><p>카드 스캔 중...</p></div></div>
+    </div>
+    <div class="pg-payways__slide" data-pg-slide="3">
+      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--nfc"><span class="pg-phone__tag">NFC 결제</span><div class="pg-phone__wave"></div><p>카드를 터치하세요</p></div></div>
+    </div>
+    <div class="pg-payways__slide" data-pg-slide="4">
+      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--qr"><span class="pg-phone__tag">QR·간편결제</span><div class="pg-phone__qr"></div><p>QR 스캔 후 결제</p></div></div>
+    </div>
+    <div class="pg-payways__slide" data-pg-slide="5">
+      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--loop"><span class="pg-phone__tag">정기 결제</span><p>매월 15일</p><strong>자동 결제</strong><small>24,500원</small></div></div>
+    </div>
+    <div class="pg-payways__slide" data-pg-slide="6">
+      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--save"><span class="pg-phone__tag">등록 결제</span><p>안심 등록 완료</p><strong>원터치 결제</strong><small>다음부터 더 빠르게</small></div></div>
+    </div>
+  </div>
+
+  <div class="pg-payways__nav" role="tablist">
+    <button type="button" class="is-active" role="tab" aria-selected="true" data-pg-tab="0"><b>1</b><strong>SMS·카톡결제</strong><span>구매자 휴대폰으로 결제 URL 전송</span></button>
+    <button type="button" role="tab" aria-selected="false" data-pg-tab="1"><b>2</b><strong>수기결제</strong><span>카드번호·유효기간 입력으로 간편결제</span></button>
+    <button type="button" role="tab" aria-selected="false" data-pg-tab="2"><b>3</b><strong>카메라결제</strong><span>스마트폰 카메라로 스캔해 결제</span></button>
+    <button type="button" role="tab" aria-selected="false" data-pg-tab="3"><b>4</b><strong>NFC결제</strong><span>단말기에 카드를 터치해 결제</span></button>
+    <button type="button" role="tab" aria-selected="false" data-pg-tab="4"><b>5</b><strong>간편결제·QR</strong><span>QR코드 생성 후 간편하게 이용</span></button>
+    <button type="button" role="tab" aria-selected="false" data-pg-tab="5"><b>6</b><strong>정기결제</strong><span>매주·매월 자동으로 일정금액 결제</span></button>
+    <button type="button" role="tab" aria-selected="false" data-pg-tab="6"><b>7</b><strong>등록결제</strong><span>결제정보 안심 등록 후 간편결제</span></button>
+  </div>
+  <div class="pg-payways__bar" aria-hidden="true"><span></span></div>
+
+  <div class="pg-payways__cta">
+    <a class="pg-payways__btn" href="#pg-consult">결제 방식 상담받기</a>
+  </div>
+</div>
+</section>
+<section class="pg-preview-section" id="pg-w04-target" data-section-label="04 Target · 비사업자">
+  <span class="pg-section-badge" aria-hidden="true">04 Target</span>
+  <div class="pg-target" style="--pg-brand:#3182f6;">
+  <div class="pg-target__inner">
+    <div class="pg-target__copy">
+      <span class="pg-eyebrow">누구나 이용</span>
+      <h2 class="pg-title">비사업자도 프리랜서도,<br><strong>카드 결제 즉시 OK!</strong></h2>
+      <ul class="pg-target__list">
+        <li>
+          <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><b>업계 최고 초고속 익일 정산</b><span>빠른 자금 회전으로 사업에 집중</span></div>
+        </li>
+        <li>
+          <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
+          <div><b>가맹 등록 불필요</b><span>비사업자도 즉시 사용 가능</span></div>
+        </li>
+        <li>
+          <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="10" rx="1"/><path d="M16 10h4l2 3v3h-6v-6z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+          <div><b>오늘 신청, 내일 택배 도착</b><span>받자마자 바로 결제 시작</span></div>
+        </li>
+        <li>
+          <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>
+          <div><b>비사업자·프리랜서 누구나 가입</b><span>개인 사업 없이도 카드 결제</span></div>
+        </li>
+        <li>
+          <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 010-4h14v4"/><path d="M3 7v10a2 2 0 002 2h16v-4"/><path d="M18 12a2 2 0 100 4 2 2 0 000-4z"/></svg></span>
+          <div><b>필요 시 현금 정산 서비스</b><span>원하시는 방식으로 정산</span></div>
+        </li>
+      </ul>
+      <a class="pg-btn pg-btn--primary" href="#pg-consult">자세히 알아보기</a>
+    </div>
+    <div class="pg-target__visual" aria-hidden="true">
+      <div class="pg-terminal">
+        <div class="pg-terminal__brand">TERMINAL</div>
+        <div class="pg-terminal__screen">결제 완료</div>
+        <div class="pg-terminal__keys"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-compare-band">
+    <div class="pg-compare-band__item">
+      <span class="pg-ico pg-ico--soft" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg></span>
+      <div>
+        <b>낮은 수수료</b>
+        <p>아직도 높은 수수료 PG 단말기를 쓰고 계신가요?</p>
+      </div>
+    </div>
+    <div class="pg-compare-band__item">
+      <span class="pg-ico pg-ico--soft" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg></span>
+      <div>
+        <b>빠른 정산</b>
+        <p>카드 결제 후 다음날 정산을 기다리지 마세요.</p>
+      </div>
+    </div>
+    <p class="pg-compare-band__foot">난길이 <strong>낮은 수수료</strong>와 <strong>빠른 정산</strong>으로 해결해 드립니다.</p>
+  </div>
+</div>
+</section>
+<section class="pg-preview-section" id="pg-w07-paytypes" data-section-label="05 Paytypes · 결제수단">
+  <span class="pg-section-badge" aria-hidden="true">05 Paytypes</span>
+  <div class="pg-payall" style="--pg-brand:#3182f6;">
+  <div class="pg-payall__head">
+    <h2 class="pg-payall__title">모든, 결제수단을<br><em>난길 PG</em> 단 하나로 해결</h2>
+    <p class="pg-payall__sub">구매 고객이 어떤 상황에서도 결제가 가능하도록<br>대표적인 결제수단을 모두 지원합니다.</p>
+    <p class="pg-payall__note-top">* 네이버페이, 카카오페이, 애플페이, 스마일페이, 페이코 등 간편결제 별도 계약 불필요</p>
+  </div>
+
+  <div class="pg-payall__marquee" aria-hidden="true">
+    <div class="pg-payall__track">
+      <span>네이버페이</span><span>카카오페이</span><span>애플페이</span><span>삼성페이</span><span>페이코</span><span>스마일페이</span>
+      <span>네이버페이</span><span>카카오페이</span><span>애플페이</span><span>삼성페이</span><span>페이코</span><span>스마일페이</span>
+    </div>
+  </div>
+
+  <div class="pg-payall__grid">
+    <article>
+      <span class="pg-payall__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+      <h3>카드결제</h3>
+      <p>신용·체크카드 IC/NFC/MS</p>
+    </article>
+    <article>
+      <span class="pg-payall__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+      <h3>휴대폰결제</h3>
+      <p>통신사 소액결제 연동</p>
+    </article>
+    <article>
+      <span class="pg-payall__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75"><path d="M3 10h18M5 6h14a2 2 0 012 2v10H3V8a2 2 0 012-2z"/></svg></span>
+      <h3>계좌이체</h3>
+      <p>실시간 계좌이체 결제</p>
+    </article>
+    <article>
+      <span class="pg-payall__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></span>
+      <h3>가상계좌</h3>
+      <p>입금 확인 후 자동 결제 완료</p>
+    </article>
+  </div>
+
+  <div class="pg-payall__foot">
+    <p>사업자 없이도, 리더기 없이도<br><strong>즉시 결제받기 가능</strong></p>
+    <a class="pg-payall__btn" href="#pg-consult">무료 상담 신청</a>
+  </div>
+</div>
+</section>
+<section class="pg-preview-section" id="pg-w08-reviews" data-section-label="06 Reviews · 이용 후기">
+  <span class="pg-section-badge" aria-hidden="true">06 Reviews</span>
+  <div class="pg-reviews" style="--pg-brand:#3182f6;">
+  <div class="pg-reviews__head">
+    <span class="pg-eyebrow">실제 이용 후기</span>
+    <h2 class="pg-title">사장님 이용 후기</h2>
+    <p class="pg-reviews__desc">난길 PG단말기를 쓰고 계신 분들의 이야기입니다</p>
+  </div>
+
+  <div class="pg-reviews__marquee">
+    <div class="pg-reviews__track">
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>송○○ 사장님</strong>
+          <span class="pg-reviews__tag">꽃가게</span>
+        </header>
+        <p>기념일 시즌에 결제가 몰리는데 예전엔 정산 타이밍 때문에 발주가 빡빡했어요. 지금은 피크 때도 안정적으로 받고, 다음 날 정산돼 자금 계획이 쉬워졌습니다.</p>
+        <time class="pg-reviews__date">2026.07월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>조○○ 사장님</strong>
+          <span class="pg-reviews__tag">외주·프리랜서</span>
+        </header>
+        <p>미팅 끝나고 바로 결제 받으니 미수금 걱정이 줄었어요. 현금영수증·세금 문의도 상세히 답해 주셔서 혼자 일하는 사람에게 잘 맞습니다.</p>
+        <time class="pg-reviews__date">2026.05월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>강○○ 사장님</strong>
+          <span class="pg-reviews__tag">로컬푸드</span>
+        </header>
+        <p>사업자 없이도 카드 받을 수 있다고 해서 신청했어요. 서류가 복잡할까 봐 걱정했는데 전화로 단계별 안내해 주셔서 일주일 안에 결제를 시작했습니다.</p>
+        <time class="pg-reviews__date">2026.03월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>한○○ 사장님</strong>
+          <span class="pg-reviews__tag">편의점</span>
+        </header>
+        <p>새벽 매출이 있는데 정산이 늦으면 주간 손익 보기가 어렵거든요. 익일 입금이라 월요일마다 지난주 매출을 바로 정리할 수 있어요.</p>
+        <time class="pg-reviews__date">2025.12월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>윤○○ 사장님</strong>
+          <span class="pg-reviews__tag">학원</span>
+        </header>
+        <p>학부모 수납을 카드로 원하시는데 구형 단말기가 자주 멈췄어요. 새로 바꾼 뒤 한 달 넘게 무리 없이 돌아가고, 상담 응대도 친절했습니다.</p>
+        <time class="pg-reviews__date">2025.10월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>최○○ 사장님</strong>
+          <span class="pg-reviews__tag">카페</span>
+        </header>
+        <p>포장·배달 비중이 커지면서 카드 결제가 늘었는데, 상담 다음 날 단말기 받아 바로 썼어요. 오픈 막바지에 일정 맞추는 데 큰 도움이 됐습니다.</p>
+        <time class="pg-reviews__date">2025.06월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>정○○ 사장님</strong>
+          <span class="pg-reviews__tag">미용샵</span>
+        </header>
+        <p>손님들이 간편결제를 많이 쓰시는데 예전 단말기로는 한계가 있었어요. 교체 후 대기 시간이 줄었고, 수수료 안내도 투명해서 믿고 쓰고 있습니다.</p>
+        <time class="pg-reviews__date">2025.03월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>이○○ 사장님</strong>
+          <span class="pg-reviews__tag">식당</span>
+        </header>
+        <p>부모님이 계산대를 보시는데 복잡한 기기는 싫어하세요. 설치 후 한두 번만 알려드리니 바로 쓰시고, 익일 정산 확인하시면서 만족해하고 계십니다.</p>
+        <time class="pg-reviews__date">2024.11월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>박○○ 사장님</strong>
+          <span class="pg-reviews__tag">주점</span>
+        </header>
+        <p>밤늦게까지 영업하다 보면 매출 정리가 밀리기 쉬운데, 예전엔 며칠 뒤에야 입금돼 장부 맞추기가 어려웠어요. 지금은 다음 날 확인해서 부가세 정리도 수월합니다.</p>
+        <time class="pg-reviews__date">2024.08월 이용</time>
+      </article>
+      <article class="pg-reviews__card">
+        <header class="pg-reviews__meta">
+          <strong>김○○ 사장님</strong>
+          <span class="pg-reviews__tag">의류매장</span>
+        </header>
+        <p>매장이랑 쇼핑몰을 같이 운영하는데 카드 수수료가 부담이었어요. 바꾼 뒤엔 정산 주기가 짧아지고, 월말에 숫자 맞추기도 훨씬 편해졌습니다.</p>
+        <time class="pg-reviews__date">2024.02월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>송○○ 사장님</strong>
+          <span class="pg-reviews__tag">꽃가게</span>
+        </header>
+        <p>기념일 시즌에 결제가 몰리는데 예전엔 정산 타이밍 때문에 발주가 빡빡했어요. 지금은 피크 때도 안정적으로 받고, 다음 날 정산돼 자금 계획이 쉬워졌습니다.</p>
+        <time class="pg-reviews__date">2026.07월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>조○○ 사장님</strong>
+          <span class="pg-reviews__tag">외주·프리랜서</span>
+        </header>
+        <p>미팅 끝나고 바로 결제 받으니 미수금 걱정이 줄었어요. 현금영수증·세금 문의도 상세히 답해 주셔서 혼자 일하는 사람에게 잘 맞습니다.</p>
+        <time class="pg-reviews__date">2026.05월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>강○○ 사장님</strong>
+          <span class="pg-reviews__tag">로컬푸드</span>
+        </header>
+        <p>사업자 없이도 카드 받을 수 있다고 해서 신청했어요. 서류가 복잡할까 봐 걱정했는데 전화로 단계별 안내해 주셔서 일주일 안에 결제를 시작했습니다.</p>
+        <time class="pg-reviews__date">2026.03월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>한○○ 사장님</strong>
+          <span class="pg-reviews__tag">편의점</span>
+        </header>
+        <p>새벽 매출이 있는데 정산이 늦으면 주간 손익 보기가 어렵거든요. 익일 입금이라 월요일마다 지난주 매출을 바로 정리할 수 있어요.</p>
+        <time class="pg-reviews__date">2025.12월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>윤○○ 사장님</strong>
+          <span class="pg-reviews__tag">학원</span>
+        </header>
+        <p>학부모 수납을 카드로 원하시는데 구형 단말기가 자주 멈췄어요. 새로 바꾼 뒤 한 달 넘게 무리 없이 돌아가고, 상담 응대도 친절했습니다.</p>
+        <time class="pg-reviews__date">2025.10월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>최○○ 사장님</strong>
+          <span class="pg-reviews__tag">카페</span>
+        </header>
+        <p>포장·배달 비중이 커지면서 카드 결제가 늘었는데, 상담 다음 날 단말기 받아 바로 썼어요. 오픈 막바지에 일정 맞추는 데 큰 도움이 됐습니다.</p>
+        <time class="pg-reviews__date">2025.06월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>정○○ 사장님</strong>
+          <span class="pg-reviews__tag">미용샵</span>
+        </header>
+        <p>손님들이 간편결제를 많이 쓰시는데 예전 단말기로는 한계가 있었어요. 교체 후 대기 시간이 줄었고, 수수료 안내도 투명해서 믿고 쓰고 있습니다.</p>
+        <time class="pg-reviews__date">2025.03월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>이○○ 사장님</strong>
+          <span class="pg-reviews__tag">식당</span>
+        </header>
+        <p>부모님이 계산대를 보시는데 복잡한 기기는 싫어하세요. 설치 후 한두 번만 알려드리니 바로 쓰시고, 익일 정산 확인하시면서 만족해하고 계십니다.</p>
+        <time class="pg-reviews__date">2024.11월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>박○○ 사장님</strong>
+          <span class="pg-reviews__tag">주점</span>
+        </header>
+        <p>밤늦게까지 영업하다 보면 매출 정리가 밀리기 쉬운데, 예전엔 며칠 뒤에야 입금돼 장부 맞추기가 어려웠어요. 지금은 다음 날 확인해서 부가세 정리도 수월합니다.</p>
+        <time class="pg-reviews__date">2024.08월 이용</time>
+      </article>
+      <article class="pg-reviews__card" aria-hidden="true">
+        <header class="pg-reviews__meta">
+          <strong>김○○ 사장님</strong>
+          <span class="pg-reviews__tag">의류매장</span>
+        </header>
+        <p>매장이랑 쇼핑몰을 같이 운영하는데 카드 수수료가 부담이었어요. 바꾼 뒤엔 정산 주기가 짧아지고, 월말에 숫자 맞추기도 훨씬 편해졌습니다.</p>
+        <time class="pg-reviews__date">2024.02월 이용</time>
+      </article>
+    </div>
+  </div>
+</div>
+</section>
+<section class="pg-preview-section" id="pg-w05-cta" data-section-label="07 CTA · FAQ/상담">
+  <span class="pg-section-badge" aria-hidden="true">07 CTA</span>
+  <div class="pg-cta" id="pg-consult" style="--pg-brand:#3182f6;">
+  <div class="pg-faq">
+    <h2 class="pg-title">자주 묻는 질문</h2>
+    <details open>
+      <summary>비사업자도 PG 단말기를 쓸 수 있나요?</summary>
+      <p>네. 비사업자·프리랜서도 가맹등록·사업자등록 없이 이용할 수 있습니다. 상담 시 필요 조건을 안내해 드립니다.</p>
+    </details>
+    <details>
+      <summary>정산은 얼마나 빨리 되나요?</summary>
+      <p>카드 결제 후 20분 이내 정산 또는 익일 오후 2시 정산을 지원합니다. 상품·업종에 따라 달라질 수 있어요.</p>
+    </details>
+    <details>
+      <summary>단말기는 언제 받을 수 있나요?</summary>
+      <p>신청 후 평일 기준 익일 택배 배송이 가능합니다. 지역·재고에 따라 1~2일 더 걸릴 수 있어요.</p>
+    </details>
+    <details>
+      <summary>수수료는 얼마인가요?</summary>
+      <p>동종 업계 대비 낮은 수수료를 제공하며, 3개월 이상 이용 시 추가 혜택이 있습니다. 정확한 견적은 상담 시 안내드립니다.</p>
+    </details>
+    <details>
+      <summary>세금 신고는 어떻게 하나요?</summary>
+      <p>합법적인 PG 단말기로 매출이 정리되어 세무 처리가 깔끔합니다. 불법 PG 이용으로 인한 세금 리스크를 줄일 수 있어요.</p>
+    </details>
+  </div>
+
+  <div class="pg-cta__box">
+    <div>
+      <span class="pg-eyebrow pg-eyebrow--light">상담·견적</span>
+      <h2 class="pg-title">안전한 PG단말기<br>지금 상담하세요</h2>
+      <p class="pg-cta__desc">PG단말기 전문. 사장님만을 생각하는 난길이 함께합니다.</p>
+    </div>
+    <div class="pg-cta__actions">
+      <a class="pg-btn pg-btn--dark" href="https://pf.kakao.com/" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="pg-btn pg-btn--light" href="tel:1522-0000">전화 1522-0000</a>
+    </div>
+  </div>
+
+  <div class="pg-sticky"><a href="tel:1522-0000">전화</a><a class="is-main" href="https://pf.kakao.com/" target="_blank" rel="noopener">상담 신청</a></div>
+</div>
+</section>
+<script>
+/* pg-w06-methods */
+(function () {
+  var root = document.querySelector(".pg-payways");
+  if (!root) return;
+  var section = root.closest("[data-section-label]") || root;
+  var nav = root.querySelector(".pg-payways__nav");
+  var tabs = root.querySelectorAll("[data-pg-tab]");
+  var slides = root.querySelectorAll("[data-pg-slide]");
+  var bar = root.querySelector(".pg-payways__bar span");
+  var total = slides.length;
+  var cur = 0;
+  var timer = null;
+  var visible = false;
+
+  function scrollTab(tab) {
+    if (!nav || !tab) return;
+    var left = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+    nav.scrollLeft = Math.max(0, left);
+  }
+
+  function go(i) {
+    cur = (i + total) % total;
+    slides.forEach(function (s, j) {
+      s.classList.toggle("is-active", j === cur);
+    });
+    tabs.forEach(function (t, j) {
+      var on = j === cur;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) scrollTab(t);
+    });
+    if (bar) bar.style.width = ((cur + 1) / total * 100) + "%";
+  }
+
+  function start() {
+    if (timer || !visible) return;
+    timer = setInterval(function () { go(cur + 1); }, 4500);
+  }
+
+  function stop() {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = null;
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      stop();
+      go(Number(t.getAttribute("data-pg-tab")));
+      start();
+    });
+  });
+
+  go(0);
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          visible = entry.isIntersecting;
+          if (visible) start();
+          else stop();
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(section);
+  } else {
+    visible = true;
+    start();
+  }
+})();
+/* pg-w08-reviews */
+(function () {
+  var root = document.querySelector(".pg-reviews");
+  if (!root) return;
+  var marquee = root.querySelector(".pg-reviews__marquee");
+  var track = root.querySelector(".pg-reviews__track");
+  if (!marquee || !track) return;
+
+  var pos = 0;
+  var loopW = 0;
+  var loopMs = 80000;
+  var paused = false;
+  var dragging = false;
+  var visible = true;
+  var startX = 0;
+  var startPos = 0;
+  var lastTs = 0;
+
+  function measure() {
+    loopW = track.scrollWidth / 2;
+    if (loopW > 0 && pos >= loopW) pos = pos % loopW;
+  }
+
+  function wrap() {
+    if (loopW <= 0) return;
+    while (pos >= loopW) pos -= loopW;
+    while (pos < 0) pos += loopW;
+  }
+
+  function render() {
+    track.style.transform = "translate3d(-" + pos + "px,0,0)";
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = ts - lastTs;
+    lastTs = ts;
+    if (visible && !paused && !dragging && loopW > 0) {
+      pos += (loopW / loopMs) * dt;
+      wrap();
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function onDown(clientX) {
+    paused = true;
+    dragging = true;
+    startX = clientX;
+    startPos = pos;
+    root.classList.add("is-dragging");
+  }
+
+  function onMove(clientX) {
+    if (!dragging) return;
+    pos = startPos + (startX - clientX);
+    wrap();
+    render();
+  }
+
+  function onUp() {
+    if (!dragging) return;
+    dragging = false;
+    root.classList.remove("is-dragging");
+  }
+
+  marquee.addEventListener("mousedown", function (e) {
+    if (e.button !== 0) return;
+    onDown(e.clientX);
+    e.preventDefault();
+  });
+
+  window.addEventListener("mousemove", function (e) {
+    onMove(e.clientX);
+  });
+
+  window.addEventListener("mouseup", onUp);
+
+  marquee.addEventListener("touchstart", function (e) {
+    if (!e.touches[0]) return;
+    onDown(e.touches[0].clientX);
+  }, { passive: true });
+
+  window.addEventListener("touchmove", function (e) {
+    if (!dragging || !e.touches[0]) return;
+    onMove(e.touches[0].clientX);
+  }, { passive: true });
+
+  window.addEventListener("touchend", onUp);
+
+  root.addEventListener("mouseenter", function () {
+    paused = true;
+  });
+
+  root.addEventListener("mouseleave", function () {
+    paused = false;
+    dragging = false;
+    root.classList.remove("is-dragging");
+  });
+
+  measure();
+  render();
+  requestAnimationFrame(tick);
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          visible = entry.isIntersecting;
+        });
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(root);
+  }
+
+  window.addEventListener("resize", function () {
+    measure();
+    render();
+  });
+})();
+/* pg-w05-cta */
+(function () {
+  var root = document.querySelector(".pg-cta");
+  if (!root) return;
+  var items = root.querySelectorAll("details");
+  items.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      items.forEach(function (other) {
+        if (other !== d) other.open = false;
+      });
+    });
+  });
+  var sticky = root.querySelector(".pg-sticky");
+  var cta = root.querySelector(".pg-cta__box");
+  if (!sticky || !cta || !window.matchMedia("(max-width: 860px)").matches) return;
+  function sync() {
+    var rect = cta.getBoundingClientRect();
+    var near = rect.top < window.innerHeight && rect.bottom > 0;
+    sticky.style.opacity = near ? "0" : "1";
+    sticky.style.pointerEvents = near ? "none" : "auto";
+  }
+  window.addEventListener("scroll", sync, { passive: true });
+  sync();
+})();
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section-label]'));
+  if (!sections.length) return;
+  var nav = document.getElementById('pg-section-nav');
+  var current = document.getElementById('pg-section-current');
+  var activeId = '';
+  sections.forEach(function(sec, idx){
+    var label = sec.getAttribute('data-section-label') || sec.id;
+    var num = String(idx + 1);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = num;
+    btn.title = label;
+    btn.setAttribute('data-target', sec.id);
+    btn.addEventListener('click', function(){ sec.scrollIntoView({behavior:'smooth',block:'start'}); });
+    nav.appendChild(btn);
+  });
+  function setActive(id){
+    if (!id || id === activeId) return;
+    activeId = id;
+    var sec = document.getElementById(id);
+    if (sec && current) current.textContent = sec.getAttribute('data-section-label') || id;
+    nav.querySelectorAll('button').forEach(function(btn){
+      btn.classList.toggle('is-active', btn.getAttribute('data-target') === id);
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){ if (entry.isIntersecting) setActive(entry.target.id); });
+    }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+    sections.forEach(function(sec){ observer.observe(sec); });
+  } else { setActive(sections[0].id); }
+})();
+</script>
+</body>
+</html>

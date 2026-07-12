@@ -1,0 +1,33 @@
+{{!-- @name brandColor @type color-picker @default #3182f6 @label "브랜드색" --}}
+{{!-- @name consultUrl @type outlined-textfield @default / @label "상담 링크" --}}
+{{!-- @name defaultAmount @type outlined-textfield @default 150000 @label "기본 결제금액(원)" --}}
+
+<div class="ut-inst" style="--ut-brand:{{brandColor}};">
+  <div class="ut-head">
+    <span class="ut-eyebrow">사장님 도구 06</span>
+    <h2 class="ut-title">할부 <em>수수료 비교</em></h2>
+    <p class="ut-desc">같은 금액이라도 일시불과 할부, 받는 수수료가 다릅니다. 차이를 확인해 보세요.</p>
+  </div>
+  <div class="ut-panel">
+    <label>결제 금액 (원)
+      <input type="text" class="ut-amount" inputmode="numeric" value="{{defaultAmount}}" autocomplete="off">
+    </label>
+    <label>기본 수수료율, 일시불 (%)
+      <input type="text" class="ut-base" inputmode="decimal" value="2.5" autocomplete="off">
+    </label>
+    <label>할부 추가 수수료 (%)
+      <input type="text" class="ut-extra" inputmode="decimal" value="0.8" autocomplete="off">
+    </label>
+    <label>할부 개월
+      <input type="text" class="ut-months" inputmode="numeric" value="6" autocomplete="off">
+    </label>
+    <button type="button" class="ut-btn ut-btn--primary ut-run">계산하기</button>
+    <ul class="ut-result">
+      <li><span>일시불 수수료</span><b class="ut-lump">0원</b></li>
+      <li><span>할부 수수료 (추정)</span><b class="ut-inst-fee">0원</b></li>
+      <li><span>차이</span><b class="ut-diff">0원</b></li>
+    </ul>
+    <a class="ut-btn ut-btn--ghost" href="{{consultUrl}}">수수료 상담받기</a>
+  </div>
+  <p class="ut-note">* 카드사·업종별로 달라지는 참고용 계산입니다.</p>
+</div>

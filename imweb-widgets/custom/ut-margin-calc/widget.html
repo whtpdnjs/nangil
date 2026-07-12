@@ -1,0 +1,27 @@
+{{!-- @name brandColor @type color-picker @default #3182f6 @label "브랜드색" --}}
+{{!-- @name consultUrl @type outlined-textfield @default / @label "상담 링크" --}}
+{{!-- @name defaultCost @type outlined-textfield @default 12000 @label "기본 원가(원)" --}}
+
+<div class="ut-margin" style="--ut-brand:{{brandColor}};">
+  <div class="ut-head">
+    <span class="ut-eyebrow">사장님 도구 05</span>
+    <h2 class="ut-title">마진·판매가 <em>계산기</em></h2>
+    <p class="ut-desc">원가와 목표 마진율을 넣으면 적정 판매가와 건당 이익을 계산합니다.</p>
+  </div>
+  <div class="ut-panel">
+    <label>상품·재료 원가 (원)
+      <input type="text" class="ut-cost" inputmode="numeric" value="{{defaultCost}}" autocomplete="off">
+    </label>
+    <label>목표 마진율 (%)
+      <input type="text" class="ut-rate" inputmode="decimal" value="40" autocomplete="off">
+    </label>
+    <button type="button" class="ut-btn ut-btn--primary ut-run">계산하기</button>
+    <div class="ut-cards">
+      <article><span>권장 판매가</span><strong class="ut-price">0원</strong></article>
+      <article><span>건당 마진</span><strong class="ut-profit">0원</strong></article>
+      <article><span>마진율 확인</span><strong class="ut-check">0%</strong></article>
+    </div>
+    <a class="ut-btn ut-btn--ghost" href="{{consultUrl}}">가격·수익 상담</a>
+  </div>
+  <p class="ut-note">* 카드 수수료·부가세는 별도입니다.</p>
+</div>

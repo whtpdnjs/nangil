@@ -1,59 +1,60 @@
 {{!-- @name brandColor @type color-picker @default #3182f6 @label "브랜드색" --}}
-{{!-- @name eyebrow @type outlined-textfield @default 소상공인결제 @label "상단뱃지" --}}
-{{!-- @name title @type outlined-textfield @default 단말기를 평생 0원으로 @label "메인제목" --}}
-{{!-- @name desc @type outlined-textfield @default 월회비 관리비 위약금 없이 사용하세요 @label "설명" --}}
-{{!-- @name primaryLabel @type outlined-textfield @default 기종상담하기 @label "버튼1문구" --}}
+{{!-- @name eyebrow @type outlined-textfield @default 소상공인 결제 · 카드 단말기 @label "상단뱃지" --}}
+{{!-- @name titleMain @type outlined-textfield @default 매장에 딱 맞는 @label "제목1" --}}
+{{!-- @name titleAccent @type outlined-textfield @default 단말기를 평생 0원으로 @label "강조제목" --}}
+{{!-- @name desc @type outlined-textfield @default 월회비·관리비·위약금 없이, 단말기만 한 번 구입하고 평생 쓰세요. @label "설명" --}}
+{{!-- @name primaryLabel @type outlined-textfield @default 기종 상담하기 @label "버튼1문구" --}}
 {{!-- @name primaryUrl @type outlined-textfield @default / @label "버튼1링크" --}}
-{{!-- @name secondaryLabel @type outlined-textfield @default 무료상담하기 @label "버튼2문구" --}}
+{{!-- @name secondaryLabel @type outlined-textfield @default 무료 상담하기 @label "버튼2문구" --}}
 {{!-- @name secondaryUrl @type outlined-textfield @default / @label "버튼2링크" --}}
-{{!-- @name salesText @type outlined-textfield @default 1284000원 @label "목업매출" --}}
+{{!-- @name salesText @type outlined-textfield @default 1,284,000 @label "목업매출" --}}
 
-<div class="hero" style="--brand:{{brandColor}};">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <span class="eyebrow">{{eyebrow}}</span>
-      <h1 class="title">{{title}}</h1>
-      <p class="desc">{{desc}}</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="{{primaryUrl}}">{{primaryLabel}}</a>
-        <a class="btn btn-ghost" href="{{secondaryUrl}}">{{secondaryLabel}}</a>
+<div class="cw-hero" style="--cw-brand:{{brandColor}};">
+  <div class="cw-hero__inner">
+    <div class="cw-hero__copy">
+      <span class="cw-eyebrow">{{eyebrow}}</span>
+      <h1 class="cw-title">{{titleMain}}<br><strong>{{titleAccent}}</strong></h1>
+      <div class="cw-desc"><p>{{desc}}</p></div>
+      <div class="cw-hero__cta">
+        <a class="cw-btn cw-btn--primary" href="{{primaryUrl}}">{{primaryLabel}}</a>
+        <a class="cw-btn cw-btn--ghost" href="{{secondaryUrl}}">{{secondaryLabel}}</a>
       </div>
-      <ul class="stats">
+      <ul class="cw-stats">
         <li><b>0원</b><span>월회비</span></li>
         <li><b>0원</b><span>위약금</span></li>
         <li><b>3~5일</b><span>가맹</span></li>
       </ul>
     </div>
-    <div class="hero-visual">
-      <div class="glow"></div>
-      <div class="device">
-        <div class="screen">
+    <div class="cw-hero__visual" aria-hidden="true">
+      <div class="cw-glow"></div>
+      <div class="cw-device">
+        <div class="cw-screen">
           <span>TODAY</span>
-          <strong>{{salesText}}</strong>
+          <strong>₩ {{salesText}}</strong>
           <small>실시간 매출</small>
         </div>
-        <div class="chip">NFC IC 간편결제</div>
+        <div class="cw-chip">NFC · IC · 간편결제</div>
       </div>
     </div>
   </div>
-  <div class="zero">
-    <p class="eyebrow eyebrow-center">사용료 제로</p>
-    <h2 class="title title-sm">월회비 위약금 없이 <em>합리적 선택</em></h2>
-    <div class="zero-grid">
+  <div class="cw-zero">
+    <p class="cw-eyebrow cw-eyebrow--center">사용료 제로</p>
+    <h2 class="cw-title cw-title--sm">월회비·위약금 없이 <em>합리적 선택</em></h2>
+    <div class="cw-zero__grid">
       <article>
-        <span class="num">0</span>
+        <i class="cw-zero__num">0</i>
         <h3>고정비 0원</h3>
-        <p>관리비 통신비 추가 없음</p>
+        <p>관리비·통신비 추가 없음</p>
       </article>
       <article>
-        <span class="num">0</span>
+        <i class="cw-zero__num">0</i>
         <h3>수수료 0원</h3>
         <p>카드사 수수료 외 없음</p>
       </article>
       <article>
-        <span class="num">0</span>
+        <i class="cw-zero__num">0</i>
         <h3>위약금 0원</h3>
-        <p>폐업 해지 부담 없음</p>
+        <p>폐업·해지 부담 없음</p>
       </article>
     </div>
   </div>

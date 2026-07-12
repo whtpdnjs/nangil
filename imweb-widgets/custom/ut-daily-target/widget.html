@@ -1,0 +1,26 @@
+{{!-- @name brandColor @type color-picker @default #3182f6 @label "브랜드색" --}}
+{{!-- @name consultUrl @type outlined-textfield @default / @label "상담 링크" --}}
+{{!-- @name defaultGoal @type outlined-textfield @default 5000 @label "기본 월목표(만원)" --}}
+
+<div class="ut-daily" style="--ut-brand:{{brandColor}};">
+  <div class="ut-head">
+    <span class="ut-eyebrow">사장님 도구 02</span>
+    <h2 class="ut-title">일 매출 <em>목표 계산기</em></h2>
+    <p class="ut-desc">이번 달 목표 매출을 넣으면, 하루에 얼마를 받아야 하는지 바로 나옵니다.</p>
+  </div>
+  <div class="ut-panel">
+    <label>월 목표 매출 (만원)
+      <input type="text" class="ut-goal" inputmode="numeric" value="{{defaultGoal}}" autocomplete="off">
+    </label>
+    <label>월 영업일 (일)
+      <input type="text" class="ut-days" inputmode="numeric" value="26" autocomplete="off">
+    </label>
+    <button type="button" class="ut-btn ut-btn--primary ut-run">계산하기</button>
+    <div class="ut-cards">
+      <article><span>하루 목표</span><strong class="ut-per-day">0원</strong></article>
+      <article><span>주 5일 기준</span><strong class="ut-per-week">0원</strong></article>
+      <article><span>남은 하루 (30일 기준)</span><strong class="ut-alt">0원</strong></article>
+    </div>
+    <a class="ut-btn ut-btn--ghost" href="{{consultUrl}}">매출·정산 상담</a>
+  </div>
+</div>
