@@ -1,0 +1,324 @@
+.sp-consult {
+  --sp-brand: #2e5bff;
+  --sp-navy: #1a2744;
+  --sp-radius: 16px;
+  font-family: inherit;
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+}
+.sp-consult[hidden] {
+  display: none !important;
+}
+.sp-consult:target,
+.sp-consult.is-open {
+  display: block;
+}
+.sp-consult__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 39, 68, 0.55);
+  backdrop-filter: blur(4px);
+  text-decoration: none;
+  color: transparent;
+}
+.sp-consult__dialog {
+  position: relative;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: 16px auto;
+  padding: 28px 24px 24px;
+  border-radius: var(--sp-radius);
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(26, 39, 68, 0.22);
+  overflow-y: auto;
+  animation: sp-slide-up 0.3s ease;
+}
+.sp-consult__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f4f6fa;
+  color: #6b7684;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+}
+.sp-consult__close:hover {
+  background: #e8edf5;
+  color: var(--sp-navy);
+}
+.sp-consult__head {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-right: 28px;
+}
+.sp-consult__logo {
+  display: block;
+  max-width: 140px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+.sp-consult__brand {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, var(--sp-navy), var(--sp-brand));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sp-consult__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--sp-navy);
+}
+.sp-consult__sub {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7684;
+  line-height: 1.5;
+}
+.sp-consult__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sp-consult__field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sp-navy);
+}
+.sp-consult__req {
+  color: #e53e3e;
+}
+.sp-consult__field input,
+.sp-consult__field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dde1e8;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--sp-navy);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.sp-consult__field input[readonly] {
+  background: #f7f9fc;
+  color: #6b7684;
+}
+.sp-consult__field input:focus,
+.sp-consult__field select:focus {
+  outline: none;
+  border-color: var(--sp-brand);
+  box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.15);
+}
+.sp-consult__field input.is-error,
+.sp-consult__field select.is-error {
+  border-color: #e53e3e;
+}
+.sp-consult__industry-other {
+  display: none;
+  margin-top: 8px;
+}
+.sp-consult__industry-other.is-show {
+  display: block;
+}
+.sp-consult__privacy {
+  margin-top: 4px;
+}
+.sp-consult__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4e5968;
+}
+.sp-consult__check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--sp-brand);
+}
+.sp-consult__privacy-detail {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6b7684;
+}
+.sp-consult__privacy-detail summary {
+  cursor: pointer;
+  color: var(--sp-brand);
+  font-weight: 600;
+  list-style: none;
+}
+.sp-consult__privacy-detail summary::-webkit-details-marker {
+  display: none;
+}
+.sp-consult__terms {
+  margin-top: 8px;
+  max-height: min(240px, 40vh);
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f7f9fc;
+  border: 1px solid #e8edf5;
+  -webkit-overflow-scrolling: touch;
+}
+.sp-consult__terms-head {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sp-navy);
+  text-align: center;
+}
+.sp-consult__terms p {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #4e5968;
+}
+.sp-consult__terms-link {
+  color: var(--sp-brand);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.sp-consult__terms-extra {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e8edf5;
+  max-height: min(220px, 36vh);
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #4e5968;
+  white-space: pre-wrap;
+}
+.sp-consult__success {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 32px 24px;
+  border-radius: var(--sp-radius);
+  background: rgba(255, 255, 255, 0.98);
+  text-align: center;
+}
+.sp-consult__success.is-show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.sp-consult__success-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--sp-navy);
+}
+.sp-consult__success-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7684;
+  line-height: 1.55;
+}
+.sp-consult__success-btn {
+  display: inline-grid;
+  place-items: center;
+  margin-top: 8px;
+  min-width: 120px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--sp-brand);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sp-consult__msg {
+  min-height: 18px;
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+.sp-consult__msg.is-error {
+  color: #e53e3e;
+}
+.sp-consult__msg.is-success {
+  color: #2f855a;
+}
+.sp-consult__submit {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #1a3a8a, var(--sp-brand) 60%, #5b8cff);
+  box-shadow: 0 8px 24px rgba(46, 91, 255, 0.32);
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.sp-consult__submit:hover:not(:disabled) {
+  opacity: 0.95;
+}
+.sp-consult__submit:active:not(:disabled) {
+  transform: scale(0.99);
+}
+.sp-consult__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@keyframes sp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sp-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 520px) {
+  .sp-consult:target,
+  .sp-consult.is-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sp-consult__dialog {
+    margin: 0;
+    padding: 32px 28px 28px;
+  }
+}
+@media (max-width: 519px) {
+  .sp-consult:target,
+  .sp-consult.is-open {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sp-consult__dialog {
+    margin-top: max(16px, env(safe-area-inset-top));
+    margin-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}

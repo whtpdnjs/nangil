@@ -82,10 +82,15 @@
   width: 100%;
   max-width: 340px;
   margin-top: 24px;
+  position: relative;
+  z-index: 2;
 }
 .pg-hero__actions .pg-btn {
   width: 100%;
   justify-content: center;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
 }
 .pg-hero .pg-btn {
   display: inline-flex;

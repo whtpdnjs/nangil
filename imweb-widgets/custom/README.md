@@ -13,8 +13,10 @@
 | `pg-w07-paytypes` | 05 결제수단 통합·마퀴 | OK | OK | — |
 | `pg-w08-reviews` | 06 이용 후기 10개 슬라이드 | OK | OK | OK |
 | `pg-w05-cta` | 07 FAQ + 상담 CTA | OK | OK | OK |
+| `sp-consult-modal` | 상담 팝업 UI (JS 비움) | OK | OK | OK |
+| `code/consult-sheet-bridge` | 구글시트 전송 (코드 위젯) | — | — | — |
 
-권장 순서: `pg-w01` → `pg-w02` → `pg-w06` → `pg-w04` → `pg-w07` → `pg-w08` → `pg-w05`
+권장 순서: `pg-w01` → `pg-w02` → `pg-w06` → `pg-w04` → `pg-w07` → `pg-w08` → `pg-w05` → **`sp-consult-modal` (맨 아래 1회)**
 
 로컬 미리보기: `preview-pg.html` (`python scripts/build-preview-pg.py`)
 

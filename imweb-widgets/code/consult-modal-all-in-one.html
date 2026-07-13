@@ -1,0 +1,798 @@
+<!-- 솔루션페이 상담 팝업 — 아임웹 코드 위젯 (HTML 칸에 전체 붙여넣기) -->
+<!-- PG 페이지 맨 아래 1회. sp-consult-modal 커스텀 위젯 없이 이 파일만 사용해도 됩니다. -->
+<!-- 약관 URL: TERMS_URL 주석 위치 / SHEET_URL 은 Apps Script 배포 주소 -->
+<style>
+.sp-consult {
+  --sp-brand: #2e5bff;
+  --sp-navy: #1a2744;
+  --sp-radius: 16px;
+  font-family: inherit;
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+}
+.sp-consult[hidden] {
+  display: none !important;
+}
+.sp-consult:target,
+.sp-consult.is-open {
+  display: block;
+}
+.sp-consult__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 39, 68, 0.55);
+  backdrop-filter: blur(4px);
+  text-decoration: none;
+  color: transparent;
+}
+.sp-consult__dialog {
+  position: relative;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: 16px auto;
+  padding: 28px 24px 24px;
+  border-radius: var(--sp-radius);
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(26, 39, 68, 0.22);
+  overflow-y: auto;
+  animation: sp-slide-up 0.3s ease;
+}
+.sp-consult__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f4f6fa;
+  color: #6b7684;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+}
+.sp-consult__close:hover {
+  background: #e8edf5;
+  color: var(--sp-navy);
+}
+.sp-consult__head {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-right: 28px;
+}
+.sp-consult__logo {
+  display: block;
+  max-width: 140px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+.sp-consult__brand {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, var(--sp-navy), var(--sp-brand));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sp-consult__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--sp-navy);
+}
+.sp-consult__sub {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7684;
+  line-height: 1.5;
+}
+.sp-consult__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sp-consult__field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sp-navy);
+}
+.sp-consult__req {
+  color: #e53e3e;
+}
+.sp-consult__field input,
+.sp-consult__field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dde1e8;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--sp-navy);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.sp-consult__field input[readonly] {
+  background: #f7f9fc;
+  color: #6b7684;
+}
+.sp-consult__field input:focus,
+.sp-consult__field select:focus {
+  outline: none;
+  border-color: var(--sp-brand);
+  box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.15);
+}
+.sp-consult__field input.is-error,
+.sp-consult__field select.is-error {
+  border-color: #e53e3e;
+}
+.sp-consult__industry-other {
+  display: none;
+  margin-top: 8px;
+}
+.sp-consult__industry-other.is-show {
+  display: block;
+}
+.sp-consult__privacy {
+  margin-top: 4px;
+}
+.sp-consult__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4e5968;
+}
+.sp-consult__check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--sp-brand);
+}
+.sp-consult__privacy-detail {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6b7684;
+}
+.sp-consult__privacy-detail summary {
+  cursor: pointer;
+  color: var(--sp-brand);
+  font-weight: 600;
+  list-style: none;
+}
+.sp-consult__privacy-detail summary::-webkit-details-marker {
+  display: none;
+}
+.sp-consult__terms {
+  margin-top: 8px;
+  max-height: min(240px, 40vh);
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f7f9fc;
+  border: 1px solid #e8edf5;
+  -webkit-overflow-scrolling: touch;
+}
+.sp-consult__terms-head {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sp-navy);
+  text-align: center;
+}
+.sp-consult__terms p {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #4e5968;
+}
+.sp-consult__terms-link {
+  color: var(--sp-brand);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.sp-consult__terms-extra {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e8edf5;
+  max-height: min(220px, 36vh);
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #4e5968;
+  white-space: pre-wrap;
+}
+.sp-consult__success {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 32px 24px;
+  border-radius: var(--sp-radius);
+  background: rgba(255, 255, 255, 0.98);
+  text-align: center;
+}
+.sp-consult__success.is-show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.sp-consult__success-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--sp-navy);
+}
+.sp-consult__success-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7684;
+  line-height: 1.55;
+}
+.sp-consult__success-btn {
+  display: inline-grid;
+  place-items: center;
+  margin-top: 8px;
+  min-width: 120px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--sp-brand);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sp-consult__msg {
+  min-height: 18px;
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+.sp-consult__msg.is-error {
+  color: #e53e3e;
+}
+.sp-consult__msg.is-success {
+  color: #2f855a;
+}
+.sp-consult__submit {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #1a3a8a, var(--sp-brand) 60%, #5b8cff);
+  box-shadow: 0 8px 24px rgba(46, 91, 255, 0.32);
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.sp-consult__submit:hover:not(:disabled) {
+  opacity: 0.95;
+}
+.sp-consult__submit:active:not(:disabled) {
+  transform: scale(0.99);
+}
+.sp-consult__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+@keyframes sp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sp-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 520px) {
+  .sp-consult:target,
+  .sp-consult.is-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sp-consult__dialog {
+    margin: 0;
+    padding: 32px 28px 28px;
+  }
+}
+@media (max-width: 519px) {
+  .sp-consult:target,
+  .sp-consult.is-open {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sp-consult__dialog {
+    margin-top: max(16px, env(safe-area-inset-top));
+    margin-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+</style>
+
+<div class="sp-consult" id="sp-consult" style="--sp-brand:#2E5BFF;">
+  <a class="sp-consult__overlay" href="#"></a>
+  <div class="sp-consult__dialog">
+    <a class="sp-consult__close" href="#" aria-label="닫기">×</a>
+
+    <div class="sp-consult__head">
+      <p class="sp-consult__brand">솔루션페이</p>
+      <h2 class="sp-consult__title">무료 상담 신청</h2>
+      <p class="sp-consult__sub">PG단말기 전문가가 맞춤 상담을 도와드립니다.</p>
+    </div>
+
+    <form class="sp-consult__form js-form">
+      <div class="sp-consult__field">
+        <label>작성일</label>
+        <input type="text" class="js-date" name="date" readonly>
+      </div>
+      <div class="sp-consult__field">
+        <label>이름 <span class="sp-consult__req">*</span></label>
+        <input type="text" class="js-name" name="name" placeholder="이름을 입력해 주세요" required>
+      </div>
+      <div class="sp-consult__field">
+        <label>연락처 <span class="sp-consult__req">*</span></label>
+        <input type="tel" class="js-phone" name="phone" placeholder="010-0000-0000" required>
+      </div>
+      <div class="sp-consult__field">
+        <label>업종 <span class="sp-consult__req">*</span></label>
+        <select class="js-industry" name="industry" required>
+          <option value="" disabled selected>업종을 선택해 주세요</option>
+          <option value="음식점/카페">음식점/카페</option>
+          <option value="소매/유통">소매/유통</option>
+          <option value="미용/뷰티">미용/뷰티</option>
+          <option value="학원/교육">학원/교육</option>
+          <option value="의료/병원">의료/병원</option>
+          <option value="프리랜서/개인">프리랜서/개인</option>
+          <option value="기타">기타</option>
+        </select>
+        <input type="text" class="sp-consult__industry-other js-industry-other" name="industryOther" placeholder="업종을 직접 입력해 주세요">
+      </div>
+      <div class="sp-consult__privacy">
+        <label class="sp-consult__check">
+          <input type="checkbox" class="js-privacy" name="privacy" value="동의" required>
+          <span><strong>[필수]</strong> 개인정보 수집 및 이용에 동의합니다.</span>
+        </label>
+        <details class="sp-consult__privacy-detail">
+          <summary>개인정보 수집 자세히</summary>
+          <div class="sp-consult__terms">
+            <p class="sp-consult__terms-head">개인정보 수집 및 이용 안내</p>
+            <p><b>수집 항목</b> 이름, 연락처, 업종</p>
+            <p><b>수집 목적</b> PG단말기 상담 및 견적 안내</p>
+            <p><b>보유 기간</b> 상담 완료 후 1년 또는 관련 법령에 따른 기간</p>
+            <p>이용약관 전문은 <a class="sp-consult__terms-link" href="/">약관 페이지</a>에서 확인하세요.</p>
+            
+          </div>
+        </details>
+      </div>
+      <p class="sp-consult__msg js-msg"></p>
+      <button type="submit" class="sp-consult__submit js-submit">상담 신청하기</button>
+    </form>
+
+    <div class="sp-consult__success js-success">
+      <p class="sp-consult__success-title">상담 신청이 완료되었습니다.</p>
+      <p class="sp-consult__success-desc">빠른 시일 내에 답변드릴 예정입니다.</p>
+      <a class="sp-consult__success-btn" href="#">확인</a>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbzf99Wmy_b1HnWSxA62QIv7yTNPGb0QAHLTvs1JPcgxf9n2jj_1i4WEtU76tK_dhAaK/exec";
+
+  function getTopWin(win) {
+    try {
+      return win.top && win.top.document ? win.top : win;
+    } catch (err) {
+      return win;
+    }
+  }
+
+  function syncConsultOpen(win) {
+    var topWin = getTopWin(win || window);
+    var doc = topWin.document;
+    var root = doc.getElementById("sp-consult");
+    if (!root) return;
+    if (topWin.location.hash === "#sp-consult") {
+      root.removeAttribute("hidden");
+      root.classList.add("is-open");
+    } else {
+      root.classList.remove("is-open");
+      root.setAttribute("hidden", "");
+    }
+  }
+
+  function openConsultModal(win) {
+    var topWin = getTopWin(win || window);
+    topWin.location.hash = "sp-consult";
+    var root = topWin.document.getElementById("sp-consult");
+    if (root) {
+      root.removeAttribute("hidden");
+      root.classList.add("is-open");
+      var dateInput = root.querySelector(".js-date");
+      if (dateInput) {
+        var d = new Date();
+        dateInput.value =
+          d.getFullYear() +
+          "-" +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(d.getDate()).padStart(2, "0");
+      }
+    }
+  }
+
+  function closeConsultModal(win) {
+    var topWin = getTopWin(win || window);
+    var root = topWin.document.getElementById("sp-consult");
+    if (root) {
+      root.classList.remove("is-open");
+      root.setAttribute("hidden", "");
+    }
+    if (topWin.location.hash === "#sp-consult") {
+      if (topWin.history && topWin.history.replaceState) {
+        topWin.history.replaceState(null, "", topWin.location.pathname + topWin.location.search);
+      } else {
+        topWin.location.hash = "";
+      }
+    }
+  }
+
+  function bindCloseControls(root) {
+    if (!root || root.getAttribute("data-sp-close-bound") === "1") return;
+    root.setAttribute("data-sp-close-bound", "1");
+    root.querySelectorAll(".sp-consult__close, .sp-consult__overlay").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeConsultModal(window);
+      });
+    });
+  }
+
+  function mountConsultModal() {
+    var topDoc = getTopWin(window).document;
+    var root = topDoc.getElementById("sp-consult");
+    if (!root) return null;
+    if (topDoc.body && root.parentElement !== topDoc.body) {
+      topDoc.body.appendChild(root);
+    }
+    root.setAttribute("data-sp-mounted", "1");
+    bindCloseControls(root);
+    return root;
+  }
+
+  function isConsultTrigger(el) {
+    if (!el || el.tagName !== "A") return false;
+    var href = el.getAttribute("href") || "";
+    if (href === "#sp-consult") return true;
+    if (el.classList.contains("js-sp-consult-open")) return true;
+    if (el.classList.contains("pg-payways__btn") && el.closest(".pg-payways")) return true;
+    if (el.classList.contains("pg-payall__btn") && el.closest(".pg-payall")) return true;
+    if (el.classList.contains("is-main") && el.closest(".pg-sticky")) return true;
+    return false;
+  }
+
+  function findConsultLink(e) {
+    var path = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < path.length; i++) {
+      if (isConsultTrigger(path[i])) return path[i];
+    }
+    if (e.target && e.target.closest) {
+      var link = e.target.closest("a");
+      if (link && isConsultTrigger(link)) return link;
+    }
+    return null;
+  }
+
+  function findConsultClose(e) {
+    var path = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < path.length; i++) {
+      var el = path[i];
+      if (!el || !el.classList) continue;
+      if (el.classList.contains("sp-consult__overlay") || el.classList.contains("sp-consult__close")) {
+        return el;
+      }
+    }
+    if (e.target && e.target.closest) {
+      return e.target.closest(".sp-consult__overlay, .sp-consult__close");
+    }
+    return null;
+  }
+
+  function onDocumentClick(e) {
+    var link = findConsultLink(e);
+    if (link) {
+      e.preventDefault();
+      e.stopPropagation();
+      openConsultModal(link.ownerDocument.defaultView || window);
+      return;
+    }
+    var closeEl = findConsultClose(e);
+    if (closeEl && closeEl.closest(".sp-consult")) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeConsultModal(closeEl.ownerDocument.defaultView || window);
+    }
+  }
+
+  var boundRoots = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+  var boundFallback = "__spBound";
+
+  function isBound(root) {
+    if (boundRoots) return boundRoots.has(root);
+    return !!(root && root[boundFallback]);
+  }
+
+  function markBound(root) {
+    if (boundRoots) boundRoots.add(root);
+    else if (root) root[boundFallback] = true;
+  }
+
+  function bindRoot(root) {
+    if (!root || (root.nodeType !== 9 && root.nodeType !== 11) || isBound(root)) return;
+    markBound(root);
+    root.addEventListener("click", onDocumentClick, true);
+    root.querySelectorAll("*").forEach(function (el) {
+      if (el.shadowRoot) bindRoot(el.shadowRoot);
+    });
+  }
+
+  function bindAllDocuments() {
+    bindRoot(document);
+    document.querySelectorAll("iframe").forEach(function (frame) {
+      try {
+        if (frame.contentDocument) bindRoot(frame.contentDocument);
+      } catch (err) {}
+    });
+  }
+
+  function onHashChange() {
+    syncConsultOpen(window);
+  }
+
+  bindAllDocuments();
+  mountConsultModal();
+  syncConsultOpen(window);
+  window.addEventListener("hashchange", onHashChange);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      bindAllDocuments();
+      mountConsultModal();
+      syncConsultOpen(window);
+    });
+  }
+  window.addEventListener("load", function () {
+    bindAllDocuments();
+    mountConsultModal();
+    syncConsultOpen(window);
+  });
+  setTimeout(function () {
+    bindAllDocuments();
+    mountConsultModal();
+  }, 500);
+  setTimeout(function () {
+    bindAllDocuments();
+    mountConsultModal();
+  }, 1500);
+  setTimeout(function () {
+    bindAllDocuments();
+    mountConsultModal();
+  }, 3000);
+
+  function boot() {
+    mountConsultModal();
+    var root = document.getElementById("sp-consult") || document.querySelector(".sp-consult");
+    if (!root || root.getAttribute("data-sp-ready") === "1") return;
+    root.setAttribute("data-sp-ready", "1");
+
+    var form = root.querySelector(".js-form");
+    var msg = root.querySelector(".js-msg");
+    var submitBtn = root.querySelector(".js-submit");
+    var successBox = root.querySelector(".js-success");
+    var dateInput = root.querySelector(".js-date");
+    var nameInput = root.querySelector(".js-name");
+    var phoneInput = root.querySelector(".js-phone");
+    var industryInput = root.querySelector(".js-industry");
+    var industryOtherInput = root.querySelector(".js-industry-other");
+    var privacyInput = root.querySelector(".js-privacy");
+
+    function formatDate(d) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function setMsg(text, type) {
+      if (!msg) return;
+      msg.textContent = text || "";
+      msg.className = "sp-consult__msg js-msg" + (type ? " is-" + type : "");
+    }
+
+    function clearErrors() {
+      [nameInput, phoneInput, industryInput, industryOtherInput].forEach(function (el) {
+        if (el) el.classList.remove("is-error");
+      });
+    }
+
+    function isOtherIndustry() {
+      return industryInput && industryInput.value === "기타";
+    }
+
+    function toggleIndustryOther() {
+      if (!industryOtherInput) return;
+      var show = isOtherIndustry();
+      industryOtherInput.classList.toggle("is-show", show);
+      industryOtherInput.required = show;
+      if (!show) {
+        industryOtherInput.value = "";
+        industryOtherInput.classList.remove("is-error");
+      }
+    }
+
+    function getIndustryValue() {
+      if (!industryInput) return "";
+      if (isOtherIndustry()) {
+        return (industryOtherInput && industryOtherInput.value.trim()) || "";
+      }
+      return industryInput.value;
+    }
+
+    function normalizePhone(v) {
+      return String(v || "").replace(/[^\d]/g, "");
+    }
+
+    function formatPhoneDisplay(v) {
+      var d = normalizePhone(v);
+      if (d.length <= 3) return d;
+      if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+      if (d.length <= 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+      return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7, 11);
+    }
+
+    function validate() {
+      clearErrors();
+      if (dateInput) dateInput.value = formatDate(new Date());
+      var ok = true;
+      if (!nameInput || !nameInput.value.trim()) {
+        if (nameInput) nameInput.classList.add("is-error");
+        ok = false;
+      }
+      var phone = phoneInput ? normalizePhone(phoneInput.value) : "";
+      if (phone.length < 10 || phone.length > 11) {
+        if (phoneInput) phoneInput.classList.add("is-error");
+        ok = false;
+      }
+      if (!industryInput || !industryInput.value) {
+        if (industryInput) industryInput.classList.add("is-error");
+        ok = false;
+      }
+      if (isOtherIndustry()) {
+        if (!industryOtherInput || !industryOtherInput.value.trim()) {
+          if (industryOtherInput) industryOtherInput.classList.add("is-error");
+          ok = false;
+        }
+      }
+      if (!privacyInput || !privacyInput.checked) {
+        ok = false;
+        setMsg("개인정보 수집 및 이용에 동의해 주세요.", "error");
+        return false;
+      }
+      if (!ok) setMsg("필수 항목을 확인해 주세요.", "error");
+      return ok;
+    }
+
+    function submitToSheet(payload) {
+      var frameName = "spConsultFrame";
+      var iframe = document.getElementById(frameName);
+      if (!iframe) {
+        iframe = document.createElement("iframe");
+        iframe.name = frameName;
+        iframe.id = frameName;
+        iframe.style.display = "none";
+        document.body.appendChild(iframe);
+      }
+      var tempForm = document.createElement("form");
+      tempForm.method = "POST";
+      tempForm.action = SHEET_URL;
+      tempForm.target = frameName;
+      tempForm.style.display = "none";
+      Object.keys(payload).forEach(function (key) {
+        var input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = payload[key];
+        tempForm.appendChild(input);
+      });
+      document.body.appendChild(tempForm);
+      tempForm.submit();
+      document.body.removeChild(tempForm);
+    }
+
+    function refreshDate() {
+      if (dateInput) dateInput.value = formatDate(new Date());
+    }
+
+    refreshDate();
+    if (location.hash === "#sp-consult") {
+      refreshDate();
+      root.removeAttribute("hidden");
+      root.classList.add("is-open");
+    }
+
+    if (industryInput) industryInput.addEventListener("change", toggleIndustryOther);
+
+    if (phoneInput) {
+      phoneInput.addEventListener("input", function () {
+        phoneInput.value = formatPhoneDisplay(phoneInput.value);
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        setMsg("");
+        if (!validate()) return;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "전송 중…";
+        }
+        submitToSheet({
+          date: dateInput ? dateInput.value : formatDate(new Date()),
+          name: nameInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          industry: getIndustryValue(),
+          privacy: "동의"
+        });
+        form.reset();
+        toggleIndustryOther();
+        refreshDate();
+        if (successBox) successBox.classList.add("is-show");
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "상담 신청하기";
+        }
+      });
+    }
+
+    var successBtn = root.querySelector(".sp-consult__success-btn");
+    if (successBtn) {
+      successBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (successBox) successBox.classList.remove("is-show");
+        closeConsultModal(window);
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  setTimeout(boot, 500);
+  setTimeout(boot, 1500);
+})();
+</script>

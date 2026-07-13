@@ -3,8 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "npx --yes serve . -l 8080",
-    "build": "python scripts/build-preview-pg.py && python scripts/build-preview-tools.py",
-    "build:pg": "python scripts/build-preview-pg.py",
+    "build": "python scripts/build-consult-widget-js.py && python scripts/build-consult-code-widget.py && python scripts/build-preview-pg.py && python scripts/build-preview-tools.py",
+    "build:pg": "python scripts/build-consult-widget-js.py && python scripts/build-preview-pg.py",
     "build:tools": "python scripts/build-preview-tools.py"
   }
 }

@@ -25,25 +25,25 @@ WIDGET_SCOPE = {
 }
 
 REPLACEMENTS = {
-    "{{brandColor}}": "#3182f6",
-    "{{consultUrl}}": "#pg-consult",
-    "{{primaryUrl}}": "#pg-consult",
+    "{{brandColor}}": "#2E5BFF",
     "{{secondaryUrl}}": "#pg-w06-methods",
-    "{{eyebrow}}": "PG단말기 전문",
+    "{{eyebrow}}": "PG단말기 전문 · 솔루션페이",
     "{{titleMain}}": "안전한 PG단말기로",
     "{{titleAccent}}": "사장님께 보답합니다",
-    "{{desc}}": "저희는 사장님만을 생각합니다. 정산·세금·수수료까지 깔끔하게 해결해 드립니다.",
+    "{{desc}}": "솔루션페이는 사장님만을 생각합니다. 정산·세금·수수료까지 깔끔하게 해결해 드립니다.",
     "{{primaryLabel}}": "상담 신청하기",
     "{{secondaryLabel}}": "서비스 알아보기",
-    "{{solutionTitle}}": "난길이 모두 해결해 드립니다!",
+    "{{solutionTitle}}": "솔루션페이가 모두 해결해 드립니다!",
     "{{sectionMain}}": "",
     "{{sectionAccent}}": "",
     "{{ctaMain}}": "안전한 PG단말기",
     "{{ctaAccent}}": "지금 상담하세요",
     "{{phone}}": "1522-0000",
-    "{{kakaoUrl}}": "https://pf.kakao.com/",
     "{{sectionTitle}}": "사장님 이용 후기",
-    "{{sectionDesc}}": "난길 PG단말기를 쓰고 계신 분들의 이야기입니다",
+    "{{sectionDesc}}": "솔루션페이 PG단말기를 쓰고 계신 분들의 이야기입니다",
+    "{{sheetDeployId}}": "AKfycbzf99Wmy_b1HnWSxA62QIv7yTNPGb0QAHLTvs1JPcgxf9n2jj_1i4WEtU76tK_dhAaK",
+    "{{termsUrl}}": "/",
+    "{{logoUrl}}": "assets/solutionpay-logo.png",
 }
 
 WIDGET_FIELDS = {
@@ -60,7 +60,7 @@ WIDGET_FIELDS = {
 STICKY = (
     '<div class="pg-sticky">'
     '<a href="tel:1522-0000">전화</a>'
-    '<a class="is-main" href="https://pf.kakao.com/" target="_blank" rel="noopener">상담 신청</a>'
+    '<a class="is-main" href="#sp-consult">상담 신청</a>'
     "</div>"
 )
 
@@ -218,6 +218,21 @@ def strip_handlebars_config(text: str) -> str:
     return re.sub(r"^\s*\{\{!--.*?--\}\}\s*\r?\n", "", text, flags=re.MULTILINE)
 
 
+def preview_terms_extra() -> str:
+    terms_path = ROOT / "scripts" / "sp-consult-terms.txt"
+    terms = terms_path.read_text(encoding="utf-8").strip()
+    return '<div class="sp-consult__terms-extra">' + terms + "</div>"
+
+
+def render_consult_modal() -> str:
+    path = ROOT / "imweb-widgets" / "custom" / "sp-consult-modal" / "widget.html"
+    body = strip_handlebars_config(path.read_text(encoding="utf-8"))
+    body = body.replace("__SP_TERMS_EXTRA__", preview_terms_extra())
+    for key, value in REPLACEMENTS.items():
+        body = body.replace(key, value)
+    return body.strip()
+
+
 def render_widget(widget_id: str) -> str:
     path = ROOT / "imweb-widgets" / "custom" / widget_id / "widget.html"
     body = strip_handlebars_config(path.read_text(encoding="utf-8"))
@@ -235,7 +250,15 @@ def main() -> None:
         scope = WIDGET_SCOPE[widget_id]
         css_parts.append(f"/* {widget_id} */\n{scope_css(css, scope)}")
 
+    consult_css = (ROOT / "imweb-widgets" / "custom" / "sp-consult-modal" / "widget.css").read_text(encoding="utf-8")
+    css_parts.append(f"/* sp-consult-modal */\n{consult_css}")
+
     js_parts = []
+    bridge_path = ROOT / "imweb-widgets" / "code" / "consult-sheet-bridge.html"
+    bridge = bridge_path.read_text(encoding="utf-8")
+    bridge_script = re.search(r"<script>([\s\S]*?)</script>", bridge)
+    if bridge_script:
+        js_parts.append(f"/* consult-sheet-bridge */\n{bridge_script.group(1).strip()}")
     for widget_id, _, _ in WIDGETS:
         js_path = ROOT / "imweb-widgets" / "custom" / widget_id / "widget.js"
         js = js_path.read_text(encoding="utf-8").strip()
@@ -256,7 +279,7 @@ def main() -> None:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>난길 PG단말기 — 미리보기</title>
+<title>솔루션페이 PG단말기 — 미리보기</title>
 <style>
 {chr(10).join(css_parts)}
 {EXTRA_CSS}
@@ -268,6 +291,7 @@ def main() -> None:
 </div>
 <nav class="pg-section-nav" id="pg-section-nav" aria-label="섹션 이동"></nav>
 {chr(10).join(sections)}
+{render_consult_modal()}
 <script>
 {chr(10).join(js_parts)}
 {SCROLL_JS}
