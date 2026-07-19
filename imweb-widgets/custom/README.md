@@ -1,44 +1,42 @@
-# 아임웹 커스텀 위젯 (가이드 준수본)
+# 아임웹 커스텀 위젯
 
 참고: [커스텀 위젯 만들기](https://imweb.me/qna?mode=faq&q=72611)
 
-## PG단말기 페이지 (운영 중)
+## PG단말기 페이지 (운영)
 
-| 폴더 | 내용 | HTML | CSS | JS |
-|------|------|------|-----|-----|
-| `pg-w01-hero` | 01 PG 히어로 + 핵심 3혜택 | OK | OK | — |
-| `pg-w02-problems` | 02 사장님 고민 / 해결 | OK | OK | — |
-| `pg-w06-methods` | 03 결제방식 7종 탭 캐러셀 | OK | OK | OK |
-| `pg-w04-target` | 04 비사업자·프리랜서 + 수수료 | OK | OK | — |
-| `pg-w07-paytypes` | 05 결제수단 통합·마퀴 | OK | OK | — |
-| `pg-w08-reviews` | 06 이용 후기 10개 슬라이드 | OK | OK | OK |
-| `pg-w05-cta` | 07 FAQ + 상담 CTA | OK | OK | OK |
-| `sp-consult-modal` | 상담 팝업 UI (JS 비움) | OK | OK | OK |
-| `code/consult-sheet-bridge` | 구글시트 전송 (코드 위젯) | — | — | — |
+| 폴더 | 내용 |
+|------|------|
+| `pg-w01-hero` | 01 PG 히어로 |
+| `pg-w02-problems` | 02 사장님 고민 / 해결 |
+| `pg-w03-devices` | 03 월 이용료 11,000원 비교 + 단말기 연출 |
+| `pg-w06-methods` | 04 결제방식 탭 캐러셀 |
+| `pg-w04-target` | 05 비사업자·프리랜서 |
+| `pg-w07-paytypes` | 06 결제수단 |
+| `pg-w08-reviews` | 07 이용 후기 |
+| `pg-w05-cta` | 08 FAQ + 상담 CTA |
 
-권장 순서: `pg-w01` → `pg-w02` → `pg-w06` → `pg-w04` → `pg-w07` → `pg-w08` → `pg-w05` → **`sp-consult-modal` (맨 아래 1회)**
+권장 순서: `pg-w01` → `pg-w02` → `pg-w03` → `pg-w06` → `pg-w04` → `pg-w07` → `pg-w08` → `pg-w05` → **코드 위젯 all-in-one**
 
-로컬 미리보기: `preview-pg.html` (`python scripts/build-preview-pg.py`)
+`pg-w03-devices` 이미지: 아임웹에 누끼 PNG 업로드 후 설정 **단말기1/2 이미지URL**에 주소 입력  
+로컬 파일: `assets/pg-terminal-01-cut.png`, `assets/pg-terminal-02-cut.png`
 
-## 사장님 도구 (메인 외 추가 페이지)
+상담 팝업: `imweb-widgets/code/consult-modal-all-in-one.html` 만 코드 위젯에 붙여넣기.
 
-| 폴더 | 내용 | HTML | CSS | JS |
-|------|------|------|-----|-----|
-| `ut-toolbox` | 사장님 도구 모음 (5종 탭 전환) | OK | OK | OK |
+로컬 미리보기: `preview-pg.html` (`npm run build:pg`)
 
-- 기본 표시: **일 매출 목표**
-- 상단 탭으로 수수료 절감·부가세·손익분기·마진·판매가 전환
-- 개별 `ut-*` 폴더는 참고용 소스 (아임웹에는 `ut-toolbox` 1개만 등록)
+## 사장님 도구
 
-미리보기: `preview-tools.html` (`python scripts/build-preview-tools.py`)
+| 폴더 | 내용 |
+|------|------|
+| `ut-toolbox` | 사장님 도구 모음 (5종 탭) |
 
-금액 입력 시 **천 단위 콤마**가 입력란에 자동 표시됩니다.
+미리보기: `preview-tools.html` (`npm run build:tools`)
 
-## 단말기 홈 (참고용)
+## 빌드 전용 (아임웹에 올리지 않음)
 
-`w01-hero` ~ `w05-convert` — PG 페이지와 별도. 현재 운영은 PG 위젯만 사용.
-
-각 폴더의 `widget.html` / `widget.css` / `widget.js`를 커스텀 위젯 스튜디오 칸에 붙여넣습니다.
+| 폴더 | 역할 |
+|------|------|
+| `sp-consult-modal` | all-in-one 생성용 HTML/CSS 원본 |
 
 ## 하지 말 것
 - fetch / XHR / CDN / iframe / localStorage

@@ -7,7 +7,7 @@
     <a class="sp-consult__close" href="#" aria-label="닫기">×</a>
 
     <div class="sp-consult__head">
-      <p class="sp-consult__brand">솔루션페이</p>
+      <p class="sp-consult__brand">페이쇽</p>
       <h2 class="sp-consult__title">무료 상담 신청</h2>
       <p class="sp-consult__sub">PG단말기 전문가가 맞춤 상담을 도와드립니다.</p>
     </div>
@@ -42,16 +42,11 @@
       <div class="sp-consult__privacy">
         <label class="sp-consult__check">
           <input type="checkbox" class="js-privacy" name="privacy" value="동의" required>
-          <span><strong>[필수]</strong> 개인정보 수집 및 이용에 동의합니다.</span>
+          <span><strong>[필수]</strong> 개인정보 수집 이용 및 동의에 동의합니다.</span>
         </label>
         <details class="sp-consult__privacy-detail">
-          <summary>개인정보 수집 자세히</summary>
+          <summary>개인정보 수집·처리방침 자세히</summary>
           <div class="sp-consult__terms">
-            <p class="sp-consult__terms-head">개인정보 수집 및 이용 안내</p>
-            <p><b>수집 항목</b> 이름, 연락처, 업종</p>
-            <p><b>수집 목적</b> PG단말기 상담 및 견적 안내</p>
-            <p><b>보유 기간</b> 상담 완료 후 1년 또는 관련 법령에 따른 기간</p>
-            <p>이용약관 전문은 <a class="sp-consult__terms-link" href="{{termsUrl}}">약관 페이지</a>에서 확인하세요.</p>
             __SP_TERMS_EXTRA__
           </div>
         </details>

@@ -1,4 +1,5 @@
 """PG 미리보기 HTML 생성. Handlebars 설정 주석은 브라우저에 노출되지 않도록 제거."""
+import html
 import pathlib
 import re
 
@@ -7,16 +8,18 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 WIDGETS = [
     ("pg-w01-hero", "01 Hero", "PG 히어로"),
     ("pg-w02-problems", "02 Problems", "고민/해결"),
-    ("pg-w06-methods", "03 Methods", "결제방식"),
-    ("pg-w04-target", "04 Target", "비사업자"),
-    ("pg-w07-paytypes", "05 Paytypes", "결제수단"),
-    ("pg-w08-reviews", "06 Reviews", "이용 후기"),
-    ("pg-w05-cta", "07 CTA", "FAQ/상담"),
+    ("pg-w03-devices", "03 Devices", "계약 비교"),
+    ("pg-w06-methods", "04 Methods", "결제방식"),
+    ("pg-w04-target", "05 Target", "비사업자"),
+    ("pg-w07-paytypes", "06 Paytypes", "결제수단"),
+    ("pg-w08-reviews", "07 Reviews", "이용 후기"),
+    ("pg-w05-cta", "08 CTA", "FAQ/상담"),
 ]
 
 WIDGET_SCOPE = {
     "pg-w01-hero": "#pg-w01-hero",
     "pg-w02-problems": "#pg-w02-problems",
+    "pg-w03-devices": "#pg-w03-devices",
     "pg-w04-target": "#pg-w04-target",
     "pg-w06-methods": "#pg-w06-methods",
     "pg-w07-paytypes": "#pg-w07-paytypes",
@@ -27,29 +30,41 @@ WIDGET_SCOPE = {
 REPLACEMENTS = {
     "{{brandColor}}": "#2E5BFF",
     "{{secondaryUrl}}": "#pg-w06-methods",
-    "{{eyebrow}}": "PG단말기 전문 · 솔루션페이",
+    "{{eyebrow}}": "PG단말기 전문 · 페이쇽",
     "{{titleMain}}": "안전한 PG단말기로",
     "{{titleAccent}}": "사장님께 보답합니다",
-    "{{desc}}": "솔루션페이는 사장님만을 생각합니다. 정산·세금·수수료까지 깔끔하게 해결해 드립니다.",
+    "{{desc}}": "페이쇽은 사장님만을 생각합니다. 정산·세금·수수료까지 깔끔하게 해결해 드립니다.",
     "{{primaryLabel}}": "상담 신청하기",
     "{{secondaryLabel}}": "서비스 알아보기",
-    "{{solutionTitle}}": "솔루션페이가 모두 해결해 드립니다!",
+    "{{solutionTitle}}": "페이쇽이 모두 해결해 드립니다!",
     "{{sectionMain}}": "",
     "{{sectionAccent}}": "",
     "{{ctaMain}}": "안전한 PG단말기",
     "{{ctaAccent}}": "지금 상담하세요",
     "{{phone}}": "1522-0000",
+    "{{kakaoUrl}}": "https://open.kakao.com/o/soBlt8Di",
+    "{{telegramUrl}}": "https://t.me/kjs10001",
     "{{sectionTitle}}": "사장님 이용 후기",
-    "{{sectionDesc}}": "솔루션페이 PG단말기를 쓰고 계신 분들의 이야기입니다",
-    "{{sheetDeployId}}": "AKfycbzf99Wmy_b1HnWSxA62QIv7yTNPGb0QAHLTvs1JPcgxf9n2jj_1i4WEtU76tK_dhAaK",
+    "{{sectionDesc}}": "페이쇽 PG단말기를 쓰고 계신 분들의 이야기입니다",
+    "{{sheetDeployId}}": "AKfycbw2G8HrWvs3LXK0SfdIKmzR4YkZW73VCVKf4L0LHTzeIWG177Nh7JJ7r-_Vd4O13msJ",
     "{{termsUrl}}": "/",
-    "{{logoUrl}}": "assets/solutionpay-logo.png",
+    "{{logoUrl}}": "assets/payshok-logo.png",
+    "{{img1Url}}": "assets/pg-terminal-01-cut.png",
+    "{{img2Url}}": "assets/pg-terminal-02-cut.png",
+    "{{ctaLabel}}": "내 업종 비용 상담",
 }
 
 WIDGET_FIELDS = {
     "pg-w02-problems": {
         "{{sectionMain}}": "PG 단말기,",
         "{{sectionAccent}}": "고민은 이제 그만!",
+    },
+    "pg-w03-devices": {
+        "{{eyebrow}}": "요금이 투명한 PG",
+        "{{titleMain}}": "월 이용료",
+        "{{titleAccent}}": "1대 11,000원",
+        "{{desc}}": "숨은 옵션·복잡한 약정 대신, 단말기 1대당 월 이용료가 명확합니다.",
+        "{{ctaLabel}}": "내 업종 비용 상담",
     },
     "pg-w04-target": {
         "{{sectionMain}}": "비사업자도 프리랜서도,",
@@ -59,7 +74,12 @@ WIDGET_FIELDS = {
 
 STICKY = (
     '<div class="pg-sticky">'
-    '<a href="tel:1522-0000">전화</a>'
+    '<a class="is-kakao" href="https://open.kakao.com/o/soBlt8Di" target="_blank" rel="noopener">'
+    '<svg class="pg-cta__ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.86 5.26 4.66 6.66-.15.55-.96 3.47-.99 3.7 0 0-.02.17.09.24.11.07.24.01.24.01.32-.04 3.7-2.44 4.28-2.84.56.08 1.14.12 1.72.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>'
+    "카톡</a>"
+    '<a class="is-telegram" href="https://t.me/kjs10001" target="_blank" rel="noopener">'
+    '<svg class="pg-cta__ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 3.3c-.3-.3-.8-.3-1.2-.2L2.7 10.2c-.5.2-.7.6-.6 1 .1.4.5.7 1 .7l4.7-.2 1.8 5.6c.1.4.5.6.9.6.3 0 .6-.2.7-.5l2.1-3.9 4.9 3.6c.2.1.4.2.6.2.2 0 .5-.1.6-.3.2-.2.3-.5.2-.8L22 4.3c.1-.4 0-.8-.2-1zM8.6 12.6l8.4-5.2-6.5 6.1-.3 2.5-1.6-3.4z"/></svg>'
+    "텔레</a>"
     '<a class="is-main" href="#sp-consult">상담 신청</a>'
     "</div>"
 )
@@ -221,11 +241,29 @@ def strip_handlebars_config(text: str) -> str:
 def preview_terms_extra() -> str:
     terms_path = ROOT / "scripts" / "sp-consult-terms.txt"
     terms = terms_path.read_text(encoding="utf-8").strip()
-    return '<div class="sp-consult__terms-extra">' + terms + "</div>"
+    parts: list[str] = []
+    for block in re.split(r"\n\s*\n", terms):
+        block = block.strip()
+        if not block:
+            continue
+        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        title = lines[0]
+        body = "<br>".join(html.escape(ln) for ln in lines[1:])
+        if title.startswith("■"):
+            parts.append(f'<p class="sp-consult__terms-head">{html.escape(title.lstrip("■ ").strip())}</p>')
+            if body:
+                parts.append(f"<p>{body}</p>")
+        elif re.match(r"^제\d+조", title) or title.startswith("부칙"):
+            parts.append(f"<p><b>{html.escape(title)}</b>" + (f"<br>{body}" if body else "") + "</p>")
+        else:
+            parts.append("<p>" + "<br>".join(html.escape(ln) for ln in lines) + "</p>")
+    return "\n".join(parts)
 
 
 def render_consult_modal() -> str:
-    path = ROOT / "imweb-widgets" / "custom" / "sp-consult-modal" / "widget.html"
+    path = ROOT / "imweb-widgets" / "custom" / "sp-consult-modal" / "widget.html.tpl"
     body = strip_handlebars_config(path.read_text(encoding="utf-8"))
     body = body.replace("__SP_TERMS_EXTRA__", preview_terms_extra())
     for key, value in REPLACEMENTS.items():
@@ -254,11 +292,11 @@ def main() -> None:
     css_parts.append(f"/* sp-consult-modal */\n{consult_css}")
 
     js_parts = []
-    bridge_path = ROOT / "imweb-widgets" / "code" / "consult-sheet-bridge.html"
-    bridge = bridge_path.read_text(encoding="utf-8")
-    bridge_script = re.search(r"<script>([\s\S]*?)</script>", bridge)
-    if bridge_script:
-        js_parts.append(f"/* consult-sheet-bridge */\n{bridge_script.group(1).strip()}")
+    bridge_path = ROOT / "scripts" / "consult-modal-bridge.js"
+    bridge = bridge_path.read_text(encoding="utf-8").strip()
+    if bridge.startswith("/**"):
+        bridge = bridge.split("*/", 1)[1].strip()
+    js_parts.append(f"/* consult-modal-bridge */\n{bridge}")
     for widget_id, _, _ in WIDGETS:
         js_path = ROOT / "imweb-widgets" / "custom" / widget_id / "widget.js"
         js = js_path.read_text(encoding="utf-8").strip()
@@ -279,7 +317,7 @@ def main() -> None:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>솔루션페이 PG단말기 — 미리보기</title>
+<title>페이쇽 PG단말기 — 미리보기</title>
 <style>
 {chr(10).join(css_parts)}
 {EXTRA_CSS}

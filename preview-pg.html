@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>솔루션페이 PG단말기 — 미리보기</title>
+<title>페이쇽 PG단말기 — 미리보기</title>
 <style>
 
 html {
@@ -466,6 +466,351 @@ body.has-section-bar {
   color: #6b7684;
   line-height: 1.55;
 }
+/* pg-w03-devices */
+#pg-w03-devices .pg-dev{
+  --pg-max: 1080px;
+  --pg-pad-x: clamp(16px, 4vw, 24px);
+  --pg-section-y: clamp(48px, 7vw, 88px);
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: #191f28;
+  overflow: hidden;
+  background:
+    radial-gradient(700px 380px at 82% 28%, rgba(46, 91, 255, 0.16), transparent 58%),
+    radial-gradient(480px 260px at 12% 85%, rgba(46, 91, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, #f4f8ff, #ffffff 70%);
+}
+#pg-w03-devices .pg-dev *,
+#pg-w03-devices .pg-dev *::before,
+#pg-w03-devices .pg-dev *::after{
+  box-sizing: border-box;
+}
+#pg-w03-devices .pg-dev a{
+  color: inherit;
+  text-decoration: none;
+}
+#pg-w03-devices .pg-dev__inner{
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+  max-width: var(--pg-max);
+  margin: 0 auto;
+  padding: var(--pg-section-y) var(--pg-pad-x);
+}
+#pg-w03-devices .pg-dev__eyebrow{
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  color: var(--pg-brand, #2e5bff);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+#pg-w03-devices .pg-dev__title{
+  margin: 14px 0 12px;
+  font-size: clamp(24px, 3.6vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.28;
+  color: #191f28;
+}
+#pg-w03-devices .pg-dev__title strong{
+  color: var(--pg-brand, #2e5bff);
+  font-weight: 800;
+}
+#pg-w03-devices .pg-dev__desc{
+  margin: 0 0 16px;
+  max-width: 440px;
+  color: #6b7684;
+  font-size: 15px;
+  line-height: 1.65;
+}
+#pg-w03-devices .pg-dev__table-wrap{
+  margin: 0 0 18px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(25, 31, 40, 0.05);
+}
+#pg-w03-devices .pg-dev__table{
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+#pg-w03-devices .pg-dev__table th,
+#pg-w03-devices .pg-dev__table td{
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #eef0f3;
+  color: #4e5968;
+  font-weight: 500;
+  vertical-align: top;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+#pg-w03-devices .pg-dev__table thead th{
+  background: #f7f9fc;
+  color: #191f28;
+  font-weight: 760;
+}
+#pg-w03-devices .pg-dev__table thead th:nth-child(1),
+#pg-w03-devices .pg-dev__table tbody th{
+  width: 22%;
+}
+#pg-w03-devices .pg-dev__table thead th:nth-child(2),
+#pg-w03-devices .pg-dev__table thead th:nth-child(3),
+#pg-w03-devices .pg-dev__table tbody td{
+  width: 39%;
+}
+#pg-w03-devices .pg-dev__table tbody th{
+  color: #191f28;
+  font-weight: 700;
+}
+#pg-w03-devices .pg-dev__table .is-us{
+  color: var(--pg-brand, #2e5bff);
+  font-weight: 700;
+  background: rgba(46, 91, 255, 0.08);
+}
+#pg-w03-devices .pg-dev__table tbody tr:last-child th,
+#pg-w03-devices .pg-dev__table tbody tr:last-child td{
+  border-bottom: none;
+}
+#pg-w03-devices .pg-dev__points{
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+#pg-w03-devices .pg-dev__points li{
+  position: relative;
+  padding-left: 18px;
+  color: #333d4b;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+}
+#pg-w03-devices .pg-dev__points li b{
+  color: var(--pg-brand, #2e5bff);
+  font-weight: 800;
+}
+#pg-w03-devices .pg-dev__points li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pg-brand, #2e5bff);
+  box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.2);
+}
+#pg-w03-devices .pg-dev a.pg-dev__btn,
+#pg-w03-devices .pg-dev__btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--pg-brand, #2e5bff);
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: 0 10px 24px rgba(46, 91, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#pg-w03-devices .pg-dev a.pg-dev__btn:hover,
+#pg-w03-devices .pg-dev__btn:hover{
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(46, 91, 255, 0.34);
+}
+#pg-w03-devices .pg-dev__stage{
+  position: relative;
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+}
+#pg-w03-devices .pg-dev__glow{
+  position: absolute;
+  width: min(420px, 90%);
+  height: min(420px, 90%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 91, 255, 0.26) 0%, rgba(46, 91, 255, 0.08) 42%, transparent 70%);
+  filter: blur(6px);
+  animation: pg-dev-pulse 5.5s ease-in-out infinite;
+}
+#pg-w03-devices .pg-dev__orbit{
+  position: absolute;
+  width: min(360px, 78%);
+  height: min(360px, 78%);
+  border-radius: 50%;
+  border: 1px solid rgba(46, 91, 255, 0.2);
+  box-shadow: inset 0 0 40px rgba(46, 91, 255, 0.08);
+  animation: pg-dev-spin 28s linear infinite;
+}
+#pg-w03-devices .pg-dev__orbit::after{
+  content: "";
+  position: absolute;
+  top: 12%;
+  right: 8%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pg-brand, #2e5bff);
+  box-shadow: 0 0 12px rgba(46, 91, 255, 0.5);
+}
+#pg-w03-devices .pg-dev__float{
+  position: absolute;
+  margin: 0;
+  width: min(46%, 240px);
+  text-align: center;
+  z-index: 2;
+}
+#pg-w03-devices .pg-dev__float img{
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 26px rgba(25, 31, 40, 0.18));
+  user-select: none;
+  pointer-events: none;
+}
+#pg-w03-devices .pg-dev__shadow{
+  display: block;
+  width: 58%;
+  height: 14px;
+  margin: 6px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(25, 31, 40, 0.18), transparent 70%);
+  filter: blur(2px);
+}
+#pg-w03-devices .pg-dev__float--a{
+  left: 4%;
+  top: 8%;
+  animation: pg-dev-float-a 5.2s ease-in-out infinite;
+}
+#pg-w03-devices .pg-dev__float--b{
+  right: 2%;
+  bottom: 6%;
+  width: min(52%, 270px);
+  animation: pg-dev-float-b 6.1s ease-in-out infinite;
+  animation-delay: -1.4s;
+}
+@keyframes pg-dev-float-a {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-16px) rotate(-2deg); }
+}
+@keyframes pg-dev-float-b {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+@keyframes pg-dev-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes pg-dev-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {#pg-w03-devices .pg-dev__float--a,
+#pg-w03-devices .pg-dev__float--b,
+#pg-w03-devices .pg-dev__glow,
+#pg-w03-devices .pg-dev__orbit{
+    animation: none;
+  }}
+@media (max-width: 860px) {#pg-w03-devices .pg-dev{
+    --pg-section-y: 40px;
+    --pg-pad-x: 16px;
+  }
+#pg-w03-devices .pg-dev__inner{
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 44px;
+  }
+#pg-w03-devices .pg-dev__stage{
+    order: -1;
+    min-height: 240px;
+    margin: 0 -4px;
+  }
+#pg-w03-devices .pg-dev__glow{
+    width: min(280px, 78%);
+    height: min(280px, 78%);
+  }
+#pg-w03-devices .pg-dev__orbit{
+    width: min(240px, 68%);
+    height: min(240px, 68%);
+  }
+#pg-w03-devices .pg-dev__float--a{
+    left: 6%;
+    top: 6%;
+    width: min(42%, 148px);
+  }
+#pg-w03-devices .pg-dev__float--b{
+    right: 4%;
+    bottom: 2%;
+    width: min(48%, 168px);
+  }
+#pg-w03-devices .pg-dev__copy{
+    min-width: 0;
+  }
+#pg-w03-devices .pg-dev__title{
+    font-size: clamp(22px, 7vw, 28px);
+    margin: 12px 0 10px;
+  }
+#pg-w03-devices .pg-dev__desc{
+    max-width: none;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+#pg-w03-devices .pg-dev__table-wrap{
+    margin-bottom: 14px;
+    border-radius: 12px;
+  }
+#pg-w03-devices .pg-dev__table{
+    font-size: 12px;
+  }
+#pg-w03-devices .pg-dev__table th,
+#pg-w03-devices .pg-dev__table td{
+    padding: 10px 8px;
+  }
+#pg-w03-devices .pg-dev__table thead th:nth-child(1),
+#pg-w03-devices .pg-dev__table tbody th{
+    width: 24%;
+  }
+#pg-w03-devices .pg-dev__points{
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+#pg-w03-devices .pg-dev__points li{
+    font-size: 13px;
+  }
+#pg-w03-devices .pg-dev a.pg-dev__btn,
+#pg-w03-devices .pg-dev__btn{
+    width: 100%;
+    min-height: 52px;
+    font-size: 15px;
+    color: #ffffff !important;
+  }}
+@media (max-width: 380px) {#pg-w03-devices .pg-dev__stage{
+    min-height: 210px;
+  }
+#pg-w03-devices .pg-dev__table{
+    font-size: 11px;
+  }
+#pg-w03-devices .pg-dev__table th,
+#pg-w03-devices .pg-dev__table td{
+    padding: 9px 6px;
+  }}
 /* pg-w06-methods */
 #pg-w06-methods .pg-payways{
   --pg-max: 1080px;
@@ -1294,6 +1639,7 @@ body.has-section-bar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 48px;
   padding: 0 20px;
   border-radius: 12px;
@@ -1304,8 +1650,22 @@ body.has-section-bar {
   font-family: inherit;
   cursor: pointer;
 }
+#pg-w05-cta .pg-cta__ico{
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
 #pg-w05-cta .pg-cta__actions .pg-btn--dark{
   background: #191f28;
+  color: #ffffff;
+}
+#pg-w05-cta .pg-cta__actions .pg-btn--kakao{
+  background: #fee500;
+  color: #191f28;
+}
+#pg-w05-cta .pg-cta__actions .pg-btn--telegram{
+  background: #229ed9;
   color: #ffffff;
 }
 #pg-w05-cta .pg-cta__actions .pg-btn--light{
@@ -1335,8 +1695,8 @@ body.has-section-bar {
     bottom: 16px;
     z-index: 9999;
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 10px;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: 8px;
     padding: 10px;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.98);
@@ -1344,8 +1704,10 @@ body.has-section-bar {
   }
 #pg-w05-cta .pg-cta .pg-sticky a,
 #pg-w05-cta .pg-cta .pg-sticky button{
-    display: grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     min-height: 48px;
     border-radius: 12px;
     font-weight: 700;
@@ -1353,15 +1715,24 @@ body.has-section-bar {
     font-family: inherit;
     cursor: pointer;
   }
-#pg-w05-cta .pg-cta .pg-sticky a:not(.is-main){
-    background: #e8f1fe;
-    border: 1px solid var(--pg-brand, #3182f6);
-    color: var(--pg-brand, #3182f6);
+#pg-w05-cta .pg-cta .pg-sticky .pg-cta__ico{
+    width: 20px;
+    height: 20px;
+  }
+#pg-w05-cta .pg-cta .pg-sticky a.is-kakao{
+    background: #fee500;
+    border: 1px solid #fee500;
+    color: #191f28;
+  }
+#pg-w05-cta .pg-cta .pg-sticky a.is-telegram{
+    background: #229ed9;
+    border: 1px solid #229ed9;
+    color: #ffffff;
   }
 #pg-w05-cta .pg-cta .pg-sticky a.is-main,
 #pg-w05-cta .pg-cta .pg-sticky button.is-main{
-    background: var(--pg-brand, #3182f6);
-    border: 1px solid var(--pg-brand, #3182f6);
+    background: var(--pg-brand, #2e5bff);
+    border: 1px solid var(--pg-brand, #2e5bff);
     color: #ffffff;
   }}
 /* sp-consult-modal */
@@ -1373,7 +1744,10 @@ body.has-section-bar {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 100000;
+  z-index: 2147483000;
+}
+.sp-consult[hidden] {
+  display: none !important;
 }
 .sp-consult:target,
 .sp-consult.is-open {
@@ -1403,6 +1777,7 @@ body.has-section-bar {
   position: absolute;
   top: 14px;
   right: 14px;
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 36px;
@@ -1411,7 +1786,7 @@ body.has-section-bar {
   background: #f4f6fa;
   color: #6b7684;
   cursor: pointer;
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1;
   text-decoration: none;
 }
@@ -1725,17 +2100,17 @@ body.has-section-bar {
   <div class="pg-hero" style="--pg-brand:#2E5BFF;">
   <div class="pg-hero__inner">
     <div class="pg-hero__copy">
-      <span class="pg-eyebrow">PG단말기 전문 · 솔루션페이</span>
+      <span class="pg-eyebrow">PG단말기 전문 · 페이쇽</span>
       <h1 class="pg-title">안전한 PG단말기로<br><strong>사장님께 보답합니다</strong></h1>
-      <p class="pg-desc">솔루션페이는 사장님만을 생각합니다. 정산·세금·수수료까지 깔끔하게 해결해 드립니다.</p>
+      <p class="pg-desc">페이쇽은 사장님만을 생각합니다. 정산·세금·수수료까지 깔끔하게 해결해 드립니다.</p>
       <div class="pg-hero__actions">
         <a class="pg-btn pg-btn--primary" href="#sp-consult">상담 신청하기</a>
         <a class="pg-btn pg-btn--outline" href="#pg-w06-methods">서비스 알아보기</a>
       </div>
       <ul class="pg-stats">
-        <li><b>익일</b><span>초고속 정산</span></li>
-        <li><b>당일</b><span>택배 배송</span></li>
-        <li><b>간편</b><span>비사업자 OK</span></li>
+        <li><b>익일</b><span>빠른 정산</span></li>
+        <li><b>당일</b><span>설치 안내</span></li>
+        <li><b>즉시</b><span>개통 가능</span></li>
       </ul>
     </div>
     <div class="pg-hero__visual" aria-hidden="true">
@@ -1752,8 +2127,8 @@ body.has-section-bar {
   </div>
 
   <div class="pg-highlights">
-    <p class="pg-eyebrow pg-eyebrow--center">핵심 혜택</p>
-    <h2 class="pg-title pg-title--sm">정산 · 세금 · 수수료 <em>완벽 해결</em></h2>
+    <p class="pg-eyebrow pg-eyebrow--center">이런 점이 다릅니다</p>
+    <h2 class="pg-title pg-title--sm">정산 · 세금 · 수수료 <em>깔끔하게</em></h2>
     <div class="pg-highlight-grid">
       <article>
         <span class="pg-ico pg-ico--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -1762,8 +2137,8 @@ body.has-section-bar {
       </article>
       <article>
         <span class="pg-ico pg-ico--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.7L12 12.5l8.7-4.8M12 22.3V12.5"/></svg></span>
-        <h3>신청 후 익일 배송</h3>
-        <p>택배로 단말기를 받아 바로 결제를 시작하세요.</p>
+        <h3>당일 설치 · 즉시 개통</h3>
+        <p>상담 후 당일 설치 및 즉시 개통을 안내드립니다.</p>
       </article>
       <article>
         <span class="pg-ico pg-ico--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8l2 2 4-4"/></svg></span>
@@ -1814,7 +2189,7 @@ body.has-section-bar {
   </div>
 
   <div class="pg-prob__solve">
-    <h3>솔루션페이가 모두 해결해 드립니다!</h3>
+    <h3>페이쇽이 모두 해결해 드립니다!</h3>
     <ul>
       <li>
         <span class="pg-ico pg-ico--ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
@@ -1842,8 +2217,76 @@ body.has-section-bar {
   </div>
 </div>
 </section>
-<section class="pg-preview-section" id="pg-w06-methods" data-section-label="03 Methods · 결제방식">
-  <span class="pg-section-badge" aria-hidden="true">03 Methods</span>
+<section class="pg-preview-section" id="pg-w03-devices" data-section-label="03 Devices · 계약 비교">
+  <span class="pg-section-badge" aria-hidden="true">03 Devices</span>
+  <div class="pg-dev" style="--pg-brand:#2E5BFF;">
+  <div class="pg-dev__inner">
+    <div class="pg-dev__copy">
+      <span class="pg-dev__eyebrow">요금이 투명한 PG</span>
+      <h2 class="pg-dev__title">월 이용료<br><strong>1대 11,000원</strong></h2>
+      <p class="pg-dev__desc">숨은 옵션·복잡한 약정 대신, 단말기 1대당 월 이용료가 명확합니다.</p>
+
+      <div class="pg-dev__table-wrap" role="region" aria-label="요금 비교">
+        <table class="pg-dev__table">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>일반 월회비</th>
+              <th class="is-us">페이쇽</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">월 이용료</th>
+              <td>구성·옵션마다 제각각</td>
+              <td class="is-us">1대당 11,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">중도 해지</th>
+              <td>위약금·잔여할부</td>
+              <td class="is-us">약정·위약 부담 ↓</td>
+            </tr>
+            <tr>
+              <th scope="row">부가 옵션</th>
+              <td>용지·A/S 별도 청구</td>
+              <td class="is-us">운영 비용 사전 안내</td>
+            </tr>
+            <tr>
+              <th scope="row">견적 방식</th>
+              <td>패키지 강제</td>
+              <td class="is-us">업종별 맞춤 상담</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="pg-dev__points">
+        <li>단말기 <b>1대당 월 11,000원</b>으로 계산이 단순합니다</li>
+        <li>위약금·숨은 옵션을 먼저 비교해 드립니다</li>
+        <li>명의 변경·운영까지 상담 지원</li>
+      </ul>
+      <a class="pg-dev__btn" href="#sp-consult">내 업종 비용 상담</a>
+    </div>
+
+    <div class="pg-dev__stage" aria-hidden="true">
+      <div class="pg-dev__glow"></div>
+      <div class="pg-dev__orbit"></div>
+
+      <figure class="pg-dev__float pg-dev__float--a">
+        <img src="assets/pg-terminal-01-cut.png" alt="" width="320" height="344" loading="lazy" decoding="async">
+        <span class="pg-dev__shadow"></span>
+      </figure>
+
+      <figure class="pg-dev__float pg-dev__float--b">
+        <img src="assets/pg-terminal-02-cut.png" alt="" width="320" height="276" loading="lazy" decoding="async">
+        <span class="pg-dev__shadow"></span>
+      </figure>
+    </div>
+  </div>
+</div>
+</section>
+<section class="pg-preview-section" id="pg-w06-methods" data-section-label="04 Methods · 결제방식">
+  <span class="pg-section-badge" aria-hidden="true">04 Methods</span>
   <div class="pg-payways" style="--pg-brand:#2E5BFF;">
   <div class="pg-payways__head">
     <h2 class="pg-payways__title">언제, 어디서나<br><em>다양한 결제방식</em> 지원</h2>
@@ -1852,7 +2295,7 @@ body.has-section-bar {
 
   <div class="pg-payways__stage" aria-live="polite">
     <div class="pg-payways__slide is-active" data-pg-slide="0">
-      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--chat"><span class="pg-phone__tag">SMS·카톡</span><p>결제 링크가<br>전송되었습니다</p><small>24,500원 · 솔루션페이 PG</small><span class="pg-phone__btn">결제하기</span></div></div>
+      <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--chat"><span class="pg-phone__tag">SMS·카톡</span><p>결제 링크가<br>전송되었습니다</p><small>24,500원 · 페이쇽 PG</small><span class="pg-phone__btn">결제하기</span></div></div>
     </div>
     <div class="pg-payways__slide" data-pg-slide="1">
       <div class="pg-phone"><div class="pg-phone__screen pg-phone__screen--card"><span class="pg-phone__tag">수기 결제</span><label>카드번호</label><i></i><label>유효기간</label><i></i><span class="pg-phone__btn">결제하기</span></div></div>
@@ -1886,37 +2329,37 @@ body.has-section-bar {
   <div class="pg-payways__bar" aria-hidden="true"><span></span></div>
 
   <div class="pg-payways__cta">
-    <a class="pg-payways__btn" href="#sp-consult">결제 방식 상담받기</a>
+    <a class="pg-payways__btn js-sp-consult-open" href="#sp-consult">결제 방식 상담받기</a>
   </div>
 </div>
 </section>
-<section class="pg-preview-section" id="pg-w04-target" data-section-label="04 Target · 비사업자">
-  <span class="pg-section-badge" aria-hidden="true">04 Target</span>
+<section class="pg-preview-section" id="pg-w04-target" data-section-label="05 Target · 비사업자">
+  <span class="pg-section-badge" aria-hidden="true">05 Target</span>
   <div class="pg-target" style="--pg-brand:#2E5BFF;">
   <div class="pg-target__inner">
     <div class="pg-target__copy">
-      <span class="pg-eyebrow">누구나 이용</span>
+      <span class="pg-eyebrow">비사업자도 이용</span>
       <h2 class="pg-title">비사업자도 프리랜서도,<br><strong>카드 결제 즉시 OK!</strong></h2>
       <ul class="pg-target__list">
         <li>
           <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><b>업계 최고 초고속 익일 정산</b><span>빠른 자금 회전으로 사업에 집중</span></div>
+          <div><b>익일 정산으로 빠른 자금 회전</b><span>사업 운영에 집중하실 수 있도록 지원</span></div>
         </li>
         <li>
           <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
-          <div><b>가맹 등록 불필요</b><span>비사업자도 즉시 사용 가능</span></div>
+          <div><b>가맹 등록 불필요</b><span>비사업자도 즉시 개통 안내</span></div>
         </li>
         <li>
           <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="10" rx="1"/><path d="M16 10h4l2 3v3h-6v-6z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
-          <div><b>오늘 신청, 내일 택배 도착</b><span>받자마자 바로 결제 시작</span></div>
+          <div><b>당일 설치 · 즉시 개통</b><span>상담 후 빠르게 결제 시작</span></div>
         </li>
         <li>
           <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>
-          <div><b>비사업자·프리랜서 누구나 가입</b><span>개인 사업 없이도 카드 결제</span></div>
+          <div><b>비사업자·프리랜서도 이용 가능</b><span>개인 사업 없이도 카드 결제</span></div>
         </li>
         <li>
           <span class="pg-ico pg-ico--blue pg-ico--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 010-4h14v4"/><path d="M3 7v10a2 2 0 002 2h16v-4"/><path d="M18 12a2 2 0 100 4 2 2 0 000-4z"/></svg></span>
-          <div><b>필요 시 현금 정산 서비스</b><span>원하시는 방식으로 정산</span></div>
+          <div><b>업종별 맞춤 수수료 상담</b><span>합리적인 수수료로 안내</span></div>
         </li>
       </ul>
       <a class="pg-btn pg-btn--primary" href="#sp-consult">무료 상담 신청</a>
@@ -1934,26 +2377,26 @@ body.has-section-bar {
     <div class="pg-compare-band__item">
       <span class="pg-ico pg-ico--soft" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg></span>
       <div>
-        <b>낮은 수수료</b>
-        <p>아직도 높은 수수료 PG 단말기를 쓰고 계신가요?</p>
+        <b>합리적인 수수료</b>
+        <p>업종에 맞는 수수료로 상담해 드립니다.</p>
       </div>
     </div>
     <div class="pg-compare-band__item">
       <span class="pg-ico pg-ico--soft" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg></span>
       <div>
         <b>빠른 정산</b>
-        <p>카드 결제 후 다음날 정산을 기다리지 마세요.</p>
+        <p>카드 결제 후 익일 정산을 지원합니다.</p>
       </div>
     </div>
-    <p class="pg-compare-band__foot">솔루션페이가 <strong>낮은 수수료</strong>와 <strong>빠른 정산</strong>으로 해결해 드립니다.</p>
+    <p class="pg-compare-band__foot">페이쇽이 <strong>합리적인 수수료</strong>와 <strong>빠른 정산</strong>으로 도와드립니다.</p>
   </div>
 </div>
 </section>
-<section class="pg-preview-section" id="pg-w07-paytypes" data-section-label="05 Paytypes · 결제수단">
-  <span class="pg-section-badge" aria-hidden="true">05 Paytypes</span>
+<section class="pg-preview-section" id="pg-w07-paytypes" data-section-label="06 Paytypes · 결제수단">
+  <span class="pg-section-badge" aria-hidden="true">06 Paytypes</span>
   <div class="pg-payall" style="--pg-brand:#2E5BFF;">
   <div class="pg-payall__head">
-    <h2 class="pg-payall__title">모든, 결제수단을<br><em>솔루션페이 PG</em> 단 하나로 해결</h2>
+    <h2 class="pg-payall__title">모든, 결제수단을<br><em>페이쇽 PG</em> 단 하나로 해결</h2>
     <p class="pg-payall__sub">구매 고객이 어떤 상황에서도 결제가 가능하도록<br>대표적인 결제수단을 모두 지원합니다.</p>
     <p class="pg-payall__note-top">* 네이버페이, 카카오페이, 애플페이, 스마일페이, 페이코 등 간편결제 별도 계약 불필요</p>
   </div>
@@ -1990,17 +2433,17 @@ body.has-section-bar {
 
   <div class="pg-payall__foot">
     <p>사업자 없이도, 리더기 없이도<br><strong>즉시 결제받기 가능</strong></p>
-    <a class="pg-payall__btn" href="#sp-consult">무료 상담 신청</a>
+    <a class="pg-payall__btn js-sp-consult-open" href="#sp-consult">무료 상담 신청</a>
   </div>
 </div>
 </section>
-<section class="pg-preview-section" id="pg-w08-reviews" data-section-label="06 Reviews · 이용 후기">
-  <span class="pg-section-badge" aria-hidden="true">06 Reviews</span>
+<section class="pg-preview-section" id="pg-w08-reviews" data-section-label="07 Reviews · 이용 후기">
+  <span class="pg-section-badge" aria-hidden="true">07 Reviews</span>
   <div class="pg-reviews" style="--pg-brand:#2E5BFF;">
   <div class="pg-reviews__head">
     <span class="pg-eyebrow">실제 이용 후기</span>
     <h2 class="pg-title">사장님 이용 후기</h2>
-    <p class="pg-reviews__desc">솔루션페이 PG단말기를 쓰고 계신 분들의 이야기입니다</p>
+    <p class="pg-reviews__desc">페이쇽 PG단말기를 쓰고 계신 분들의 이야기입니다</p>
   </div>
 
   <div class="pg-reviews__marquee">
@@ -2169,8 +2612,8 @@ body.has-section-bar {
   </div>
 </div>
 </section>
-<section class="pg-preview-section" id="pg-w05-cta" data-section-label="07 CTA · FAQ/상담">
-  <span class="pg-section-badge" aria-hidden="true">07 CTA</span>
+<section class="pg-preview-section" id="pg-w05-cta" data-section-label="08 CTA · FAQ/상담">
+  <span class="pg-section-badge" aria-hidden="true">08 CTA</span>
   <div class="pg-cta" id="pg-consult" style="--pg-brand:#2E5BFF;">
   <div class="pg-faq">
     <h2 class="pg-title">자주 묻는 질문</h2>
@@ -2184,11 +2627,11 @@ body.has-section-bar {
     </details>
     <details>
       <summary>단말기는 언제 받을 수 있나요?</summary>
-      <p>신청 후 평일 기준 익일 택배 배송이 가능합니다. 지역·재고에 따라 1~2일 더 걸릴 수 있어요.</p>
+      <p>상담 후 당일 설치·즉시 개통을 안내드리며, 택배의 경우 평일 기준 익일 배송이 가능합니다. 지역·재고에 따라 1~2일 더 걸릴 수 있어요.</p>
     </details>
     <details>
       <summary>수수료는 얼마인가요?</summary>
-      <p>동종 업계 대비 낮은 수수료를 제공하며, 3개월 이상 이용 시 추가 혜택이 있습니다. 정확한 견적은 상담 시 안내드립니다.</p>
+      <p>합리적인 수수료를 제공하며, 업종별 맞춤 수수료 상담이 가능합니다. 정확한 견적은 상담 시 안내드립니다.</p>
     </details>
     <details>
       <summary>세금 신고는 어떻게 하나요?</summary>
@@ -2200,24 +2643,31 @@ body.has-section-bar {
     <div>
       <span class="pg-eyebrow pg-eyebrow--light">상담·견적</span>
       <h2 class="pg-title">안전한 PG단말기<br>지금 상담하세요</h2>
-      <p class="pg-cta__desc">PG단말기 전문. 사장님만을 생각하는 솔루션페이가 함께합니다.</p>
+      <p class="pg-cta__desc">PG단말기 전문. 사장님만을 생각하는 페이쇽이 함께합니다.</p>
     </div>
     <div class="pg-cta__actions">
       <a class="pg-btn pg-btn--dark" href="#sp-consult">무료 상담 신청</a>
-      <a class="pg-btn pg-btn--light" href="tel:1522-0000">전화 1522-0000</a>
+      <a class="pg-btn pg-btn--kakao" href="https://open.kakao.com/o/soBlt8Di" target="_blank" rel="noopener">
+        <svg class="pg-cta__ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.86 5.26 4.66 6.66-.15.55-.96 3.47-.99 3.7 0 0-.02.17.09.24.11.07.24.01.24.01.32-.04 3.7-2.44 4.28-2.84.56.08 1.14.12 1.72.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
+        카톡상담문의
+      </a>
+      <a class="pg-btn pg-btn--telegram" href="https://t.me/kjs10001" target="_blank" rel="noopener">
+        <svg class="pg-cta__ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 3.3c-.3-.3-.8-.3-1.2-.2L2.7 10.2c-.5.2-.7.6-.6 1 .1.4.5.7 1 .7l4.7-.2 1.8 5.6c.1.4.5.6.9.6.3 0 .6-.2.7-.5l2.1-3.9 4.9 3.6c.2.1.4.2.6.2.2 0 .5-.1.6-.3.2-.2.3-.5.2-.8L22 4.3c.1-.4 0-.8-.2-1zM8.6 12.6l8.4-5.2-6.5 6.1-.3 2.5-1.6-3.4z"/></svg>
+        텔레상담문의
+      </a>
     </div>
   </div>
 
-  <div class="pg-sticky"><a href="tel:1522-0000">전화</a><a class="is-main" href="#sp-consult">상담 신청</a></div>
+  <div class="pg-sticky"><a class="is-kakao" href="https://open.kakao.com/o/soBlt8Di" target="_blank" rel="noopener"><svg class="pg-cta__ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.86 5.26 4.66 6.66-.15.55-.96 3.47-.99 3.7 0 0-.02.17.09.24.11.07.24.01.24.01.32-.04 3.7-2.44 4.28-2.84.56.08 1.14.12 1.72.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>카톡</a><a class="is-telegram" href="https://t.me/kjs10001" target="_blank" rel="noopener"><svg class="pg-cta__ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 3.3c-.3-.3-.8-.3-1.2-.2L2.7 10.2c-.5.2-.7.6-.6 1 .1.4.5.7 1 .7l4.7-.2 1.8 5.6c.1.4.5.6.9.6.3 0 .6-.2.7-.5l2.1-3.9 4.9 3.6c.2.1.4.2.6.2.2 0 .5-.1.6-.3.2-.2.3-.5.2-.8L22 4.3c.1-.4 0-.8-.2-1zM8.6 12.6l8.4-5.2-6.5 6.1-.3 2.5-1.6-3.4z"/></svg>텔레</a><a class="is-main" href="#sp-consult">상담 신청</a></div>
 </div>
 </section>
 <div class="sp-consult" id="sp-consult" style="--sp-brand:#2E5BFF;">
   <a class="sp-consult__overlay" href="#"></a>
   <div class="sp-consult__dialog">
-    <a class="sp-consult__close" href="#">닫기</a>
+    <a class="sp-consult__close" href="#" aria-label="닫기">×</a>
 
     <div class="sp-consult__head">
-      <p class="sp-consult__brand">솔루션페이</p>
+      <p class="sp-consult__brand">페이쇽</p>
       <h2 class="sp-consult__title">무료 상담 신청</h2>
       <p class="sp-consult__sub">PG단말기 전문가가 맞춤 상담을 도와드립니다.</p>
     </div>
@@ -2252,17 +2702,33 @@ body.has-section-bar {
       <div class="sp-consult__privacy">
         <label class="sp-consult__check">
           <input type="checkbox" class="js-privacy" name="privacy" value="동의" required>
-          <span><strong>[필수]</strong> 개인정보 수집 및 이용에 동의합니다.</span>
+          <span><strong>[필수]</strong> 개인정보 수집 이용 및 동의에 동의합니다.</span>
         </label>
         <details class="sp-consult__privacy-detail">
-          <summary>개인정보 수집 자세히</summary>
+          <summary>개인정보 수집·처리방침 자세히</summary>
           <div class="sp-consult__terms">
-            <p class="sp-consult__terms-head">개인정보 수집 및 이용 안내</p>
-            <p><b>수집 항목</b> 이름, 연락처, 업종</p>
-            <p><b>수집 목적</b> PG단말기 상담 및 견적 안내</p>
-            <p><b>보유 기간</b> 상담 완료 후 1년 또는 관련 법령에 따른 기간</p>
-            <p>이용약관 전문은 <a class="sp-consult__terms-link" href="/">약관 페이지</a>에서 확인하세요.</p>
-            
+            <p class="sp-consult__terms-head">개인정보 수집 이용 및 동의</p>
+<p>페이쇽(이하 “회사”)는 상담 신청 서비스 제공을 위해 아래와 같이 개인정보를 수집·이용합니다. 내용을 확인하신 후 동의 여부를 결정해 주세요.</p>
+<p>1. 수집 항목<br>- 필수: 이름, 연락처, 업종<br>- 자동 수집: 상담 신청일시(작성일)</p>
+<p>2. 수집 및 이용 목적<br>- PG단말기·결제 서비스 상담 및 견적 안내<br>- 상담 일정 조율 및 회신(전화·카카오톡·텔레그램 등)<br>- 서비스 관련 문의 응대</p>
+<p>3. 보유 및 이용 기간<br>- 원칙: 상담 목적 달성 후 1년<br>- 단, 관련 법령에 따라 보관이 필요한 경우 해당 기간 동안 보관합니다.</p>
+<p>4. 동의 거부 권리 및 불이익<br>- 귀하는 개인정보 수집·이용에 대한 동의를 거부할 수 있습니다.<br>- 다만 필수 항목에 동의하지 않으실 경우 상담 신청 서비스 이용이 제한될 수 있습니다.</p>
+<p>5. 제3자 제공<br>- 회사는 이용자의 동의 없이 개인정보를 제3자에게 제공하지 않습니다.<br>- 법령에 근거한 요청이 있는 경우는 예외로 합니다.</p>
+<p>위 내용을 확인하였으며, 개인정보 수집 및 이용에 동의합니다.</p>
+<p class="sp-consult__terms-head">개인정보처리방침</p>
+<p>페이쇽(이하 “회사”)는 「개인정보 보호법」 등 관련 법령에 따라 이용자의 개인정보를 보호하고, 이와 관련한 고충을 신속·원활하게 처리할 수 있도록 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
+<p><b>제1조 (개인정보의 처리 목적)</b><br>회사는 다음의 목적을 위하여 개인정보를 처리합니다. 처리한 개인정보는 다음 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경되는 경우에는 별도의 동의를 받는 등 필요한 조치를 이행합니다.<br>1. 상담 신청 접수 및 회신<br>2. 서비스 안내, 견적 제공, 고객 문의 응대<br>3. 서비스 이용 기록 관리 및 분쟁 대응</p>
+<p><b>제2조 (처리하는 개인정보 항목)</b><br>회사는 상담 신청 등 서비스 제공을 위해 아래 개인정보를 처리할 수 있습니다.<br>1. 필수항목: 이름, 연락처, 업종<br>2. 자동 수집항목: 신청일시, 접속 환경 관련 최소 로그(서비스 안정성 확보 목적)</p>
+<p><b>제3조 (개인정보의 처리 및 보유 기간)</b><br>1. 회사는 법령에 따른 개인정보 보유·이용기간 또는 이용자로부터 개인정보를 수집 시에 동의받은 보유·이용기간 내에서 개인정보를 처리·보유합니다.<br>2. 상담 신청 관련 개인정보: 상담 완료 후 1년 (단, 관련 법령에 따라 보존이 필요한 경우 해당 기간)<br>3. 보유기간이 경과한 개인정보는 지체 없이 파기합니다.</p>
+<p><b>제4조 (개인정보의 제3자 제공)</b><br>회사는 이용자의 개인정보를 제1조에서 명시한 목적 범위 내에서 처리하며, 이용자의 사전 동의 없이는 본래의 목적 범위를 초과하여 처리하거나 제3자에게 제공하지 않습니다. 다만 다음의 경우에는 예외로 합니다.<br>1. 이용자가 사전에 동의한 경우<br>2. 법령에 특별한 규정이 있거나 법령상 의무를 준수하기 위하여 불가피한 경우</p>
+<p><b>제5조 (개인정보처리의 위탁)</b><br>회사는 원활한 서비스 제공을 위해 필요한 경우 개인정보 처리업무를 위탁할 수 있으며, 위탁 시 관련 법령에 따라 개인정보가 안전하게 관리될 수 있도록 필요한 사항을 규정합니다. 위탁 현황이 변경되는 경우 본 방침을 통해 안내합니다.</p>
+<p><b>제6조 (개인정보의 파기절차 및 방법)</b><br>1. 회사는 개인정보 보유기간의 경과, 처리목적 달성 등 개인정보가 불필요하게 되었을 때에는 지체 없이 해당 개인정보를 파기합니다.<br>2. 전자적 파일 형태: 복구 및 재생이 되지 않도록 안전하게 삭제<br>3. 기록물, 인쇄물 등: 분쇄하거나 소각</p>
+<p><b>제7조 (이용자 및 법정대리인의 권리·의무와 행사방법)</b><br>1. 이용자는 회사에 대해 언제든지 개인정보 열람·정정·삭제·처리정지 요구 등의 권리를 행사할 수 있습니다.<br>2. 권리 행사는 서면, 전자우편, 전화 등을 통하여 하실 수 있으며 회사는 이에 대해 지체 없이 조치합니다.<br>3. 이용자가 개인정보의 오류에 대한 정정을 요청한 경우, 정정이 완료되기 전까지 해당 개인정보를 이용하거나 제공하지 않습니다.</p>
+<p><b>제8조 (개인정보의 안전성 확보조치)</b><br>회사는 개인정보의 안전성 확보를 위해 다음과 같은 조치를 취하고 있습니다.<br>1. 관리적 조치: 내부관리계획 수립·시행, 취급자 교육<br>2. 기술적 조치: 접근권한 관리, 보안프로그램 적용 등<br>3. 물리적 조치: 개인정보가 포함된 자료의 안전한 보관</p>
+<p><b>제9조 (개인정보 보호책임자)</b><br>회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 이용자의 불만처리 및 피해구제를 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.<br>- 책임자: 페이쇽 개인정보 보호담당<br>- 문의: 상담 채널(카카오톡·텔레그램) 또는 사이트 내 문의</p>
+<p><b>제10조 (권익침해 구제방법)</b><br>이용자는 개인정보 침해로 인한 구제를 받기 위하여 개인정보분쟁조정위원회, 한국인터넷진흥원 개인정보침해신고센터 등에 분쟁해결이나 상담 등을 신청할 수 있습니다.<br>- 개인정보분쟁조정위원회: (국번없이) 1833-6972<br>- 개인정보침해신고센터: (국번없이) 118<br>- 대검찰청: (국번없이) 1301<br>- 경찰청: (국번없이) 182</p>
+<p><b>제11조 (개인정보처리방침의 변경)</b><br>본 개인정보처리방침은 시행일로부터 적용되며, 법령 및 방침에 따른 변경내용의 추가, 삭제 및 정정이 있는 경우에는 변경사항의 시행 전에 사이트를 통하여 고지합니다.</p>
+<p><b>부칙</b><br>본 방침은 사이트 게시일부터 시행합니다.</p>
           </div>
         </details>
       </div>
@@ -2278,9 +2744,9 @@ body.has-section-bar {
   </div>
 </div>
 <script>
-/* consult-sheet-bridge */
+/* consult-modal-bridge */
 (function () {
-  var SHEET_URL = "https://script.google.com/macros/s/AKfycbzf99Wmy_b1HnWSxA62QIv7yTNPGb0QAHLTvs1JPcgxf9n2jj_1i4WEtU76tK_dhAaK/exec";
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbw2G8HrWvs3LXK0SfdIKmzR4YkZW73VCVKf4L0LHTzeIWG177Nh7JJ7r-_Vd4O13msJ/exec";
 
   function getTopWin(win) {
     try {
@@ -2295,8 +2761,13 @@ body.has-section-bar {
     var doc = topWin.document;
     var root = doc.getElementById("sp-consult");
     if (!root) return;
-    if (topWin.location.hash === "#sp-consult") root.classList.add("is-open");
-    else root.classList.remove("is-open");
+    if (topWin.location.hash === "#sp-consult") {
+      root.removeAttribute("hidden");
+      root.classList.add("is-open");
+    } else {
+      root.classList.remove("is-open");
+      root.setAttribute("hidden", "");
+    }
   }
 
   function openConsultModal(win) {
@@ -2304,6 +2775,7 @@ body.has-section-bar {
     topWin.location.hash = "sp-consult";
     var root = topWin.document.getElementById("sp-consult");
     if (root) {
+      root.removeAttribute("hidden");
       root.classList.add("is-open");
       var dateInput = root.querySelector(".js-date");
       if (dateInput) {
@@ -2321,7 +2793,10 @@ body.has-section-bar {
   function closeConsultModal(win) {
     var topWin = getTopWin(win || window);
     var root = topWin.document.getElementById("sp-consult");
-    if (root) root.classList.remove("is-open");
+    if (root) {
+      root.classList.remove("is-open");
+      root.setAttribute("hidden", "");
+    }
     if (topWin.location.hash === "#sp-consult") {
       if (topWin.history && topWin.history.replaceState) {
         topWin.history.replaceState(null, "", topWin.location.pathname + topWin.location.search);
@@ -2331,33 +2806,111 @@ body.has-section-bar {
     }
   }
 
+  function bindCloseControls(root) {
+    if (!root || root.getAttribute("data-sp-close-bound") === "1") return;
+    root.setAttribute("data-sp-close-bound", "1");
+    root.querySelectorAll(".sp-consult__close, .sp-consult__overlay").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeConsultModal(window);
+      });
+    });
+  }
+
+  function mountConsultModal() {
+    var topDoc = getTopWin(window).document;
+    var root = topDoc.getElementById("sp-consult");
+    if (!root) return null;
+    if (topDoc.body && root.parentElement !== topDoc.body) {
+      topDoc.body.appendChild(root);
+    }
+    root.setAttribute("data-sp-mounted", "1");
+    bindCloseControls(root);
+    return root;
+  }
+
+  function isConsultTrigger(el) {
+    if (!el || el.tagName !== "A") return false;
+    var href = el.getAttribute("href") || "";
+    if (href === "#sp-consult") return true;
+    if (el.classList.contains("js-sp-consult-open")) return true;
+    if (el.classList.contains("pg-payways__btn") && el.closest(".pg-payways")) return true;
+    if (el.classList.contains("pg-payall__btn") && el.closest(".pg-payall")) return true;
+    if (el.classList.contains("is-main") && el.closest(".pg-sticky")) return true;
+    return false;
+  }
+
+  function findConsultLink(e) {
+    var path = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < path.length; i++) {
+      if (isConsultTrigger(path[i])) return path[i];
+    }
+    if (e.target && e.target.closest) {
+      var link = e.target.closest("a");
+      if (link && isConsultTrigger(link)) return link;
+    }
+    return null;
+  }
+
+  function findConsultClose(e) {
+    var path = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < path.length; i++) {
+      var el = path[i];
+      if (!el || !el.classList) continue;
+      if (el.classList.contains("sp-consult__overlay") || el.classList.contains("sp-consult__close")) {
+        return el;
+      }
+    }
+    if (e.target && e.target.closest) {
+      return e.target.closest(".sp-consult__overlay, .sp-consult__close");
+    }
+    return null;
+  }
+
   function onDocumentClick(e) {
-    var link = e.target.closest && e.target.closest('a[href="#sp-consult"]');
+    var link = findConsultLink(e);
     if (link) {
       e.preventDefault();
       e.stopPropagation();
-      openConsultModal(link.ownerDocument.defaultView);
+      openConsultModal(link.ownerDocument.defaultView || window);
       return;
     }
-    var closeEl = e.target.closest && e.target.closest(".sp-consult__overlay, .sp-consult__close");
+    var closeEl = findConsultClose(e);
     if (closeEl && closeEl.closest(".sp-consult")) {
       e.preventDefault();
       e.stopPropagation();
-      closeConsultModal(closeEl.ownerDocument.defaultView);
+      closeConsultModal(closeEl.ownerDocument.defaultView || window);
     }
   }
 
-  function bindDocument(doc) {
-    if (!doc || !doc.documentElement || doc.documentElement.getAttribute("data-sp-open-bound") === "1") return;
-    doc.documentElement.setAttribute("data-sp-open-bound", "1");
-    doc.addEventListener("click", onDocumentClick, true);
+  var boundRoots = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+  var boundFallback = "__spBound";
+
+  function isBound(root) {
+    if (boundRoots) return boundRoots.has(root);
+    return !!(root && root[boundFallback]);
+  }
+
+  function markBound(root) {
+    if (boundRoots) boundRoots.add(root);
+    else if (root) root[boundFallback] = true;
+  }
+
+  function bindRoot(root) {
+    if (!root || (root.nodeType !== 9 && root.nodeType !== 11) || isBound(root)) return;
+    markBound(root);
+    root.addEventListener("click", onDocumentClick, true);
+    root.querySelectorAll("*").forEach(function (el) {
+      if (el.shadowRoot) bindRoot(el.shadowRoot);
+    });
   }
 
   function bindAllDocuments() {
-    bindDocument(document);
+    bindRoot(document);
     document.querySelectorAll("iframe").forEach(function (frame) {
       try {
-        if (frame.contentDocument) bindDocument(frame.contentDocument);
+        if (frame.contentDocument) bindRoot(frame.contentDocument);
       } catch (err) {}
     });
   }
@@ -2367,23 +2920,37 @@ body.has-section-bar {
   }
 
   bindAllDocuments();
+  mountConsultModal();
   syncConsultOpen(window);
   window.addEventListener("hashchange", onHashChange);
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       bindAllDocuments();
+      mountConsultModal();
       syncConsultOpen(window);
     });
   }
   window.addEventListener("load", function () {
     bindAllDocuments();
+    mountConsultModal();
     syncConsultOpen(window);
   });
-  setTimeout(bindAllDocuments, 500);
-  setTimeout(bindAllDocuments, 1500);
+  setTimeout(function () {
+    bindAllDocuments();
+    mountConsultModal();
+  }, 500);
+  setTimeout(function () {
+    bindAllDocuments();
+    mountConsultModal();
+  }, 1500);
+  setTimeout(function () {
+    bindAllDocuments();
+    mountConsultModal();
+  }, 3000);
 
   function boot() {
-    var root = document.querySelector(".sp-consult");
+    mountConsultModal();
+    var root = document.getElementById("sp-consult") || document.querySelector(".sp-consult");
     if (!root || root.getAttribute("data-sp-ready") === "1") return;
     root.setAttribute("data-sp-ready", "1");
 
@@ -2477,7 +3044,7 @@ body.has-section-bar {
       }
       if (!privacyInput || !privacyInput.checked) {
         ok = false;
-        setMsg("개인정보 수집 및 이용에 동의해 주세요.", "error");
+        setMsg("개인정보 수집 이용 및 동의에 동의해 주세요.", "error");
         return false;
       }
       if (!ok) setMsg("필수 항목을 확인해 주세요.", "error");
@@ -2518,6 +3085,7 @@ body.has-section-bar {
     refreshDate();
     if (location.hash === "#sp-consult") {
       refreshDate();
+      root.removeAttribute("hidden");
       root.classList.add("is-open");
     }
 

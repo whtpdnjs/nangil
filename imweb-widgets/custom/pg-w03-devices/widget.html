@@ -1,0 +1,74 @@
+{{!-- @name brandColor @type color-picker @default #2E5BFF @label "브랜드색" --}}
+{{!-- @name eyebrow @type outlined-textfield @default 요금이 투명한 PG @label "상단뱃지" --}}
+{{!-- @name titleMain @type outlined-textfield @default 월 이용료 @label "제목1" --}}
+{{!-- @name titleAccent @type outlined-textfield @default 1대 11,000원 @label "강조제목" --}}
+{{!-- @name desc @type outlined-textfield @default 숨은 옵션·복잡한 약정 대신, 단말기 1대당 월 이용료가 명확합니다. @label "설명" --}}
+{{!-- @name img1Url @type outlined-textfield @default assets/pg-terminal-01-cut.png @label "앞면 이미지URL" --}}
+{{!-- @name img2Url @type outlined-textfield @default assets/pg-terminal-02-cut.png @label "뒷면 이미지URL" --}}
+{{!-- @name ctaLabel @type outlined-textfield @default 내 업종 비용 상담 @label "버튼문구" --}}
+
+<div class="pg-dev" style="--pg-brand:{{brandColor}};">
+  <div class="pg-dev__inner">
+    <div class="pg-dev__copy">
+      <span class="pg-dev__eyebrow">{{eyebrow}}</span>
+      <h2 class="pg-dev__title">{{titleMain}}<br><strong>{{titleAccent}}</strong></h2>
+      <p class="pg-dev__desc">{{desc}}</p>
+
+      <div class="pg-dev__table-wrap" role="region" aria-label="요금 비교">
+        <table class="pg-dev__table">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>일반 월회비</th>
+              <th class="is-us">페이쇽</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">월 이용료</th>
+              <td>구성·옵션마다 제각각</td>
+              <td class="is-us">1대당 11,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">중도 해지</th>
+              <td>위약금·잔여할부</td>
+              <td class="is-us">약정·위약 부담 ↓</td>
+            </tr>
+            <tr>
+              <th scope="row">부가 옵션</th>
+              <td>용지·A/S 별도 청구</td>
+              <td class="is-us">운영 비용 사전 안내</td>
+            </tr>
+            <tr>
+              <th scope="row">견적 방식</th>
+              <td>패키지 강제</td>
+              <td class="is-us">업종별 맞춤 상담</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="pg-dev__points">
+        <li>단말기 <b>1대당 월 11,000원</b>으로 계산이 단순합니다</li>
+        <li>위약금·숨은 옵션을 먼저 비교해 드립니다</li>
+        <li>명의 변경·운영까지 상담 지원</li>
+      </ul>
+      <a class="pg-dev__btn" href="#sp-consult">{{ctaLabel}}</a>
+    </div>
+
+    <div class="pg-dev__stage" aria-hidden="true">
+      <div class="pg-dev__glow"></div>
+      <div class="pg-dev__orbit"></div>
+
+      <figure class="pg-dev__float pg-dev__float--a">
+        <img src="{{img1Url}}" alt="" width="320" height="344" loading="lazy" decoding="async">
+        <span class="pg-dev__shadow"></span>
+      </figure>
+
+      <figure class="pg-dev__float pg-dev__float--b">
+        <img src="{{img2Url}}" alt="" width="320" height="276" loading="lazy" decoding="async">
+        <span class="pg-dev__shadow"></span>
+      </figure>
+    </div>
+  </div>
+</div>

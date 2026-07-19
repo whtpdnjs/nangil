@@ -41,7 +41,7 @@ def main() -> None:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>난길 사장님 도구 — 미리보기</title>
+<title>페이쇽 사장님 도구 — 미리보기</title>
 <style>
 {BASE_CSS}
 {css}

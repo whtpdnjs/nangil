@@ -124,6 +124,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 48px;
   padding: 0 20px;
   border-radius: 12px;
@@ -134,8 +135,22 @@
   font-family: inherit;
   cursor: pointer;
 }
+.pg-cta__ico {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
 .pg-cta__actions .pg-btn--dark {
   background: #191f28;
+  color: #ffffff;
+}
+.pg-cta__actions .pg-btn--kakao {
+  background: #fee500;
+  color: #191f28;
+}
+.pg-cta__actions .pg-btn--telegram {
+  background: #229ed9;
   color: #ffffff;
 }
 .pg-cta__actions .pg-btn--light {
@@ -166,8 +181,8 @@
     bottom: 16px;
     z-index: 9999;
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 10px;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: 8px;
     padding: 10px;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.98);
@@ -175,8 +190,10 @@
   }
   .pg-cta .pg-sticky a,
   .pg-cta .pg-sticky button {
-    display: grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     min-height: 48px;
     border-radius: 12px;
     font-weight: 700;
@@ -184,15 +201,24 @@
     font-family: inherit;
     cursor: pointer;
   }
-  .pg-cta .pg-sticky a:not(.is-main) {
-    background: #e8f1fe;
-    border: 1px solid var(--pg-brand, #3182f6);
-    color: var(--pg-brand, #3182f6);
+  .pg-cta .pg-sticky .pg-cta__ico {
+    width: 20px;
+    height: 20px;
+  }
+  .pg-cta .pg-sticky a.is-kakao {
+    background: #fee500;
+    border: 1px solid #fee500;
+    color: #191f28;
+  }
+  .pg-cta .pg-sticky a.is-telegram {
+    background: #229ed9;
+    border: 1px solid #229ed9;
+    color: #ffffff;
   }
   .pg-cta .pg-sticky a.is-main,
   .pg-cta .pg-sticky button.is-main {
-    background: var(--pg-brand, #3182f6);
-    border: 1px solid var(--pg-brand, #3182f6);
+    background: var(--pg-brand, #2e5bff);
+    border: 1px solid var(--pg-brand, #2e5bff);
     color: #ffffff;
   }
 }

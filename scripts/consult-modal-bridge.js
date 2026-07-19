@@ -1,8 +1,9 @@
-<!-- 아임웹 코드 위젯용 (디자인모드 > 코드 위젯 > HTML 칸에 붙여넣기) -->
-<!-- PG 페이지 맨 아래 1회 추가 -->
-<script>
+/** 상담 팝업 + 구글시트 연동 JS
+ * 아임웹에는 올리지 마세요. npm run build 시 all-in-one에 합쳐집니다.
+ * SHEET_URL만 바꿔도 됩니다.
+ */
 (function () {
-  var SHEET_URL = "https://script.google.com/macros/s/AKfycbzf99Wmy_b1HnWSxA62QIv7yTNPGb0QAHLTvs1JPcgxf9n2jj_1i4WEtU76tK_dhAaK/exec";
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbw2G8HrWvs3LXK0SfdIKmzR4YkZW73VCVKf4L0LHTzeIWG177Nh7JJ7r-_Vd4O13msJ/exec";
 
   function getTopWin(win) {
     try {
@@ -300,7 +301,7 @@
       }
       if (!privacyInput || !privacyInput.checked) {
         ok = false;
-        setMsg("개인정보 수집 및 이용에 동의해 주세요.", "error");
+        setMsg("개인정보 수집 이용 및 동의에 동의해 주세요.", "error");
         return false;
       }
       if (!ok) setMsg("필수 항목을 확인해 주세요.", "error");
@@ -398,4 +399,3 @@
   setTimeout(boot, 500);
   setTimeout(boot, 1500);
 })();
-</script>
